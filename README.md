@@ -343,4 +343,6 @@ This project is a collaborative effort by **Team NOVA CORE**. Through this proje
 - Tested administrator login.
 - Tested adding and viewing a doctor.
 - Verified that doctor records remain available after restarting the program.
+- Verified that patient records remain available after restarting the program.
+- Verified that appointment records remain available after restarting the program.
 - Successfully compiled and executed the program.
