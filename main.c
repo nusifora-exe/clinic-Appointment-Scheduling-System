@@ -61,22 +61,57 @@ void patient_menu(void);
 void load_data(void) {
     FILE *fp;
 
+    /* Load patient records */
     fp = fopen(PATIENT_FILE, "rb");
     if (fp != NULL) {
-        patient_count = (int)fread(patients, sizeof(Patient), MAX_PATIENTS, fp);
+        patient_count = (int)fread(
+            patients,
+            sizeof(Patient),
+            MAX_PATIENTS,
+            fp
+        );
+
+        if (ferror(fp)) {
+            printf("Error reading patient data.\n");
+            patient_count = 0;
+        }
+
         fclose(fp);
     }
 
+    /* Load doctor records */
     fp = fopen(DOCTOR_FILE, "rb");
     if (fp != NULL) {
-        doctor_count = (int)fread(doctors, sizeof(Doctor), MAX_DOCTORS, fp);
+        doctor_count = (int)fread(
+            doctors,
+            sizeof(Doctor),
+            MAX_DOCTORS,
+            fp
+        );
+
+        if (ferror(fp)) {
+            printf("Error reading doctor data.\n");
+            doctor_count = 0;
+        }
+
         fclose(fp);
     }
 
+    /* Load appointment records */
     fp = fopen(APPOINTMENT_FILE, "rb");
     if (fp != NULL) {
-        appointment_count = (int)fread(appointments, sizeof(Appointment),
-                                       MAX_APPOINTMENTS, fp);
+        appointment_count = (int)fread(
+            appointments,
+            sizeof(Appointment),
+            MAX_APPOINTMENTS,
+            fp
+        );
+
+        if (ferror(fp)) {
+            printf("Error reading appointment data.\n");
+            appointment_count = 0;
+        }
+
         fclose(fp);
     }
 }
@@ -84,28 +119,61 @@ void load_data(void) {
 void save_data(void) {
     FILE *fp;
 
+    /* Save patient records */
     fp = fopen(PATIENT_FILE, "wb");
     if (fp != NULL) {
-        fwrite(patients, sizeof(Patient), (size_t)patient_count, fp);
+        size_t written = fwrite(
+            patients,
+            sizeof(Patient),
+            (size_t)patient_count,
+            fp
+        );
+
+        if (written != (size_t)patient_count) {
+            printf("Error saving patient data.\n");
+        }
+
         fclose(fp);
     } else {
-        printf("Could not save patient data.\n");
+        printf("Could not open patient data file for saving.\n");
     }
 
+    /* Save doctor records */
     fp = fopen(DOCTOR_FILE, "wb");
     if (fp != NULL) {
-        fwrite(doctors, sizeof(Doctor), (size_t)doctor_count, fp);
+        size_t written = fwrite(
+            doctors,
+            sizeof(Doctor),
+            (size_t)doctor_count,
+            fp
+        );
+
+        if (written != (size_t)doctor_count) {
+            printf("Error saving doctor data.\n");
+        }
+
         fclose(fp);
     } else {
-        printf("Could not save doctor data.\n");
+        printf("Could not open doctor data file for saving.\n");
     }
 
+    /* Save appointment records */
     fp = fopen(APPOINTMENT_FILE, "wb");
     if (fp != NULL) {
-        fwrite(appointments, sizeof(Appointment), (size_t)appointment_count, fp);
+        size_t written = fwrite(
+            appointments,
+            sizeof(Appointment),
+            (size_t)appointment_count,
+            fp
+        );
+
+        if (written != (size_t)appointment_count) {
+            printf("Error saving appointment data.\n");
+        }
+
         fclose(fp);
     } else {
-        printf("Could not save appointment data.\n");
+        printf("Could not open appointment data file for saving.\n");
     }
 }
 
