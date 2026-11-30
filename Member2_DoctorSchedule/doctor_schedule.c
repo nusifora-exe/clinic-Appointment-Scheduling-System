@@ -4,35 +4,13 @@
 #include <string.h>
 #include <ctype.h>
 
-#define MAX_DOCTORS 100
-#define MAX_SLOTS 20
-#define NAME_LEN 50
-#define SPEC_LEN 50
-#define DAY_LEN 15
-#define TIME_LEN 30
-#define DATA_FILE "doctor_schedule_v2.dat"
+#include "doctor_schedule.h"
 
-typedef struct {
-    char day[DAY_LEN];
-    char startTime[TIME_LEN];
-    char endTime[TIME_LEN];
-    int available;
-} Schedule;
-
-typedef struct {
-    int id;
-    char name[NAME_LEN];
-    char specialization[SPEC_LEN];
-    int active;
-    int slotCount;
-    Schedule slots[MAX_SLOTS];
-} Doctor;
-
-Doctor doctors[MAX_DOCTORS];
-int doctorCount = 0;
+extern void save_data(void);
 
 void viewSchedules(void);
 void manageAvailability(void);
+
 
 void removeNewline(char str[]) {
     str[strcspn(str, "\n")] = '\0';
@@ -85,47 +63,81 @@ int readInt(const char *message, int min, int max) {
                min, max);
     }
 }
-
-void saveDoctors(void) {
-    FILE *file = fopen(DATA_FILE, "wb");
-
-    if (file == NULL) {
-        printf("Error: Could not save doctor data.\n");
-        return;
-    }
-
-    fwrite(&doctorCount, sizeof(int), 1, file);
-    fwrite(doctors, sizeof(Doctor), doctorCount, file);
-
-    fclose(file);
-    printf("Data saved successfully!\n");
+      void saveDoctors(void) {
+          save_data();
 }
 
-void loadDoctors(void) {
-    FILE *file = fopen(DATA_FILE, "rb");
+typedef struct {
+    int id;
+    char name[NAME_LEN];
+    char specialization[SPEC_LEN];
+    int active;
+    int slotCount;
+    Schedule slots[MAX_SLOTS];
+} LegacyDoctor;
 
-    if (file == NULL) {
-        doctorCount = 0;
+void migrateLegacyDoctors(void) {
+    FILE *file;
+    int oldCount = 0;
+    LegacyDoctor oldDoctors[MAX_DOCTORS];
+
+    if (doctor_count > 0) {
         return;
     }
 
-    if (fread(&doctorCount, sizeof(int), 1, file) != 1 ||
-        doctorCount < 0 || doctorCount > MAX_DOCTORS) {
-        doctorCount = 0;
+    file = fopen(
+        "Member2_DoctorSchedule/doctor_schedule_v2.dat", "rb"
+    );
+
+    if (file == NULL) {
+        return;
+    }
+
+    if (fread(&oldCount, sizeof(int), 1, file) != 1 ||
+        oldCount < 0 || oldCount > MAX_DOCTORS) {
         fclose(file);
         return;
     }
 
-    if (fread(doctors, sizeof(Doctor), doctorCount, file)
-        != (size_t)doctorCount) {
-        doctorCount = 0;
+    if (fread(oldDoctors, sizeof(LegacyDoctor),
+              oldCount, file) != (size_t)oldCount) {
+        fclose(file);
+        return;
     }
 
     fclose(file);
+
+    for (int i = 0; i < oldCount; i++) {
+        if (oldDoctors[i].slotCount < 0 ||
+            oldDoctors[i].slotCount > MAX_SLOTS) {
+            return;
+        }
+    }
+
+    for (int i = 0; i < oldCount; i++) {
+        doctors[i] = (Doctor){0};
+
+        doctors[i].id = oldDoctors[i].id;
+        strcpy(doctors[i].name, oldDoctors[i].name);
+        strcpy(doctors[i].specialization,
+               oldDoctors[i].specialization);
+
+        doctors[i].active = oldDoctors[i].active;
+        doctors[i].slotCount = oldDoctors[i].slotCount;
+
+        for (int j = 0; j < oldDoctors[i].slotCount; j++) {
+            doctors[i].slots[j] = oldDoctors[i].slots[j];
+        }
+    }
+
+    doctor_count = oldCount;
+    save_data();
+
+    printf("\nLegacy doctor schedules migrated successfully!\n");
 }
 
 int findDoctor(int id) {
-    for (int i = 0; i < doctorCount; i++) {
+    for (int i = 0; i < doctor_count; i++) {
         if (doctors[i].id == id) {
             return i;
         }
@@ -134,44 +146,15 @@ int findDoctor(int id) {
     return -1;
 }
 
-void addDoctor(void) {
-    if (doctorCount >= MAX_DOCTORS) {
-        printf("Doctor limit reached!\n");
-        return;
-    }
-
-    Doctor newDoctor = {0};
-
-    newDoctor.id = doctorCount == 0
-                   ? 1 : doctors[doctorCount - 1].id + 1;
-
-    printf("\n--- ADD NEW DOCTOR ---\n");
-
-    readText("Enter Doctor Name: ", newDoctor.name, NAME_LEN);
-
-    readText("Enter Specialization: ",
-             newDoctor.specialization, SPEC_LEN);
-
-    newDoctor.active = 1;
-    newDoctor.slotCount = 0;
-
-    doctors[doctorCount++] = newDoctor;
-
-    saveDoctors();
-
-    printf("Doctor added successfully! Doctor ID: %d\n",
-           newDoctor.id);
-}
-
 void viewDoctors(void) {
     printf("\n========== DOCTOR LIST ==========\n");
 
-    if (doctorCount == 0) {
+    if (doctor_count == 0) {
         printf("No doctor records found.\n");
         return;
     }
 
-    for (int i = 0; i < doctorCount; i++) {
+    for (int i = 0; i < doctor_count; i++) {
         printf("\nDoctor ID: %d\n", doctors[i].id);
         printf("Name: %s\n", doctors[i].name);
         printf("Specialization: %s\n",
@@ -449,40 +432,32 @@ void doctorMenu(void) {
         printf("     DOCTOR SCHEDULE MANAGEMENT\n");
         printf("              MEMBER 2\n");
         printf("====================================\n");
-        printf("1. Add Doctor\n");
-        printf("2. View Doctors\n");
-        printf("3. Search Doctor\n");
-        printf("4. Update Doctor Information\n");
-        printf("5. Add Doctor Schedule\n");
-        printf("6. View Doctor Schedules\n");
-        printf("7. Manage Slot Availability\n");
-        printf("8. Delete Doctor Schedule\n");
-        printf("9. Exit\n");
+        printf("1. View Doctors\n");
+        printf("2. Search Doctor\n");
+        printf("3. Update Doctor Information\n");
+        printf("4. Add Doctor Schedule\n");
+        printf("5. View Doctor Schedules\n");
+        printf("6. Manage Slot Availability\n");
+        printf("7. Delete Doctor Schedule\n");
+        printf("8. Back to Admin Menu\n");
         printf("====================================\n");
 
-        choice = readInt("Enter your choice: ", 1, 9);
+        choice = readInt("Enter your choice: ", 1, 8);
 
         
 switch (choice) {
-    case 1: addDoctor(); break;
-    case 2: viewDoctors(); break;
-    case 3: searchDoctor(); break;
-    case 4: updateDoctor(); break;
-    case 5: addSchedule(); break;
-    case 6: viewSchedules(); break;
-    case 7: manageAvailability(); break;
-    case 8: deleteSchedule(); break;
+    case 1: viewDoctors(); break;
+    case 2: searchDoctor(); break;
+    case 3: updateDoctor(); break;
+    case 4: addSchedule(); break;
+    case 5: viewSchedules(); break;
+    case 6: manageAvailability(); break;
+    case 7: deleteSchedule(); break;
 
-    case 9:
-        printf("Exiting Doctor Schedule Management...\n");
+    case 8:
+        printf("Returning to Admin Menu...\n");
         break;
 }
 
-    } while (choice != 9);
-}
-
-int main(void) {
-    loadDoctors();
-    doctorMenu();
-    return 0;
+    } while (choice != 8);
 }

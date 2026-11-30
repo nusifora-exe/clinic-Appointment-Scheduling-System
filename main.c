@@ -1,9 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "Member2_DoctorSchedule/doctor_schedule.h"
 
 #define MAX_PATIENTS 500
-#define MAX_DOCTORS 100
+
 #define MAX_APPOINTMENTS 1000
 
 #define PATIENT_FILE "patients.dat"
@@ -21,12 +22,6 @@ typedef struct {
 } Patient;
 
 
-typedef struct {
-    int id;
-    char name[50];
-    char specialization[50];
-    char available_time[30];
-} Doctor;
 
 typedef struct {
     int id;
@@ -173,7 +168,7 @@ int patient_login(void) {
     return -1;
 }
 void add_doctor(void) {
-    Doctor d;
+    Doctor d = {0};
 
     if (doctor_count >= MAX_DOCTORS) {
         printf("\nDoctor limit reached!\n");
@@ -379,7 +374,8 @@ void admin_menu(void) {
         printf("4. View All Appointments\n");
         printf("5. Search Appointment\n");
         printf("6. Cancel Appointment\n");
-        printf("7. Logout\n");
+        printf("7. Doctor Schedule Management\n");
+        printf("8. Logout\n");
         printf("Enter your choice: ");
 
         if (scanf("%d", &choice) != 1) {
@@ -418,9 +414,18 @@ void admin_menu(void) {
             case 6:
                 cancel_appointment();
                 break;
-            case 7:
-                printf("\nAdmin logged out.\n");
-                return;
+            case 7: {
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+    }
+    doctorMenu();
+    break;
+}
+
+            case 8:
+    printf("\nAdmin logged out.\n");
+    return;
+
             default:
                 printf("\nInvalid choice!\n");
         }
@@ -473,6 +478,7 @@ int main(void) {
     int choice;
 
     load_data();
+    migrateLegacyDoctors();
 
     printf("\n============================================\n");
     printf("     CLINIC APPOINTMENT SCHEDULING SYSTEM\n");
