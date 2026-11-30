@@ -47,6 +47,7 @@ int patient_login(void);
 void view_doctors(void);
 void add_doctor(void);
 void book_appointment(void);
+
 void view_appointments(void);
 void search_appointment(void);
 void cancel_appointment(void);
@@ -230,15 +231,35 @@ int doctor_exists(int id) {
     return 0;
 }
 
+/* Member 4: Double Booking Prevention */
+
+int is_slot_booked(int doctor_id, const char *date, const char *time) {
+    int i;
+
+    for (i = 0; i < appointment_count; i++) {
+        if (appointments[i].doctor_id == doctor_id &&
+            strcmp(appointments[i].date, date) == 0 &&
+            strcmp(appointments[i].time, time) == 0 &&
+            appointments[i].status == 1) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+/* Member 3 + Member 4: Appointment Booking */
 
 void book_appointment(void) {
     Appointment a;
     int i, j, doctor_index = -1;
     int slot_count = 0, available_count = 0;
     int choice;
+
     char slot_list[30];
     char available_slots[10][20];
     char *token;
+
 
     if (appointment_count >= MAX_APPOINTMENTS) {
         printf("\nAppointment limit reached!\n");
@@ -274,6 +295,7 @@ void book_appointment(void) {
     scanf(" %19s", a.date);
 
     strcpy(slot_list, doctors[doctor_index].available_time);
+
 
     token = strtok(slot_list, ",");
 
@@ -323,6 +345,7 @@ void book_appointment(void) {
     }
 
     strcpy(a.time, available_slots[choice - 1]);
+
 
     a.id = appointment_count + 1;
     a.status = 1;
