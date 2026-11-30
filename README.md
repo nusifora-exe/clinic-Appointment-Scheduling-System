@@ -319,3 +319,30 @@ This project is a collaborative effort by **Team NOVA CORE**. Through this proje
   <br />
   <sub>Clinic Appointment Scheduling System</sub>
 </p>
+---
+
+## Admin Module and File Handling
+
+### Administrative Features
+- Admin login with username and password.
+- Add and view doctor records.
+- View registered patients.
+- View all appointments.
+- Search and cancel appointments.
+- Admin logout functionality.
+
+### File Handling
+- Patient records are stored in `patients.dat`.
+- Doctor records are stored in `doctors.dat`.
+- Appointment records are stored in `appointments.dat`.
+- Binary file handling is implemented using `fread()` and `fwrite()`.
+- Data is loaded when the program starts and saved when records are updated or the program exits.
+- Basic file reading and writing error checks are included.
+
+### Testing
+- Tested administrator login.
+- Tested adding and viewing a doctor.
+- Verified that doctor records remain available after restarting the program.
+- Verified that patient records remain available after restarting the program.
+- Verified that appointment records remain available after restarting the program.
+- Successfully compiled and executed the program.
