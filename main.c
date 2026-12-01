@@ -628,25 +628,68 @@ void patient_menu(void) {
     }
 }
 
+
 int main(void) {
     int choice;
 
     load_data();
     migrateLegacyDoctors();
 
-    printf("\n============================================\n");
-    printf("     CLINIC APPOINTMENT SCHEDULING SYSTEM\n");
-    printf("============================================\n");
-
     while (1) {
-        printf("\n========== MAIN MENU ==========\n");
-        printf("1. Administrator\n");
-        printf("2. Patient\n");
-        printf("3. Exit\n");
-        printf("Enter your choice: ");
+        printf("\n\n");
+        printf("\033[1;36m");
+        printf("  +==================================================+\n");
+        printf("  |                                                  |\n");
+        printf("  |                 CLINIC CARE                      |\n");
+        printf("  |          APPOINTMENT SCHEDULING SYSTEM           |\n");
+        printf("  |                                                  |\n");
+        printf("  +==================================================+\n");
+        printf("\033[0m");
+
+        printf("\033[1;37m");
+        printf("       Welcome to our Clinic Management Portal\n");
+        printf("\033[0m");
+
+        printf("\n");
+        printf("\033[1;34m");
+        printf("  +--------------------------------------------------+\n");
+        printf("  |                    MAIN MENU                     |\n");
+        printf("  +--------------------------------------------------+\n");
+        printf("\033[0m");
+
+        printf("\033[1;32m");
+        printf("  |                                                  |\n");
+        printf("  |       [1]  ADMINISTRATOR PORTAL                  |\n");
+        printf("  |                                                  |\n");
+        printf("\033[0m");
+
+        printf("\033[1;36m");
+        printf("  |                                                  |\n");
+        printf("  |       [2]  PATIENT PORTAL                        |\n");
+        printf("  |                                                  |\n");
+        printf("\033[0m");
+
+        printf("\033[1;33m");
+        printf("  |                                                  |\n");
+        printf("  |       [3]  EXIT SYSTEM                           |\n");
+        printf("  |                                                  |\n");
+        printf("\033[0m");
+
+        printf("\033[1;34m");
+        printf("  |                                                  |\n");
+        printf("  +--------------------------------------------------+\n");
+        printf("\033[0m");
+
+        printf("\033[1;37m");
+        printf("       Select an option to continue\n");
+        printf("\033[0m");
+
+        printf("\n  Enter your choice: ");
 
         if (scanf("%d", &choice) != 1) {
-            printf("Invalid input. Please restart the program.\n");
+            printf("\033[1;31m");
+            printf("\n  Invalid input. Please restart the program.\n");
+            printf("\033[0m");
             break;
         }
 
@@ -654,15 +697,22 @@ int main(void) {
             case 1:
                 admin_menu();
                 break;
+
             case 2:
                 patient_menu();
                 break;
+
             case 3:
                 save_data();
-                printf("\nThank you for using our system!\n");
+                printf("\n\033[1;32m");
+                printf("  Thank you for using our system!\n");
+                printf("\033[0m");
                 return 0;
+
             default:
-                printf("\nInvalid choice! Try again.\n");
+                printf("\033[1;31m");
+                printf("\n  Invalid choice! Please try again.\n");
+                printf("\033[0m");
         }
     }
 
