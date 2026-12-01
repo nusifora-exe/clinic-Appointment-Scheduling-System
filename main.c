@@ -18,7 +18,7 @@ typedef struct {
     int age;
     char gender[15];
     char phone[20];
-    char password[30];
+    char address[100];
 } Patient;
 
 
@@ -43,7 +43,6 @@ int appointment_count = 0;
 void load_data(void);
 void save_data(void);
 void patient_registration(void);
-int patient_login(void);
 void view_doctors(void);
 void add_doctor(void);
 void book_appointment(void);
@@ -173,8 +172,11 @@ void save_data(void) {
     }
 }
 
+
 void patient_registration(void) {
-    Patient p;
+    Patient p = {0};
+    int i;
+    int valid_phone = 1;
 
     if (patient_count >= MAX_PATIENTS) {
         printf("\nPatient limit reached!\n");
@@ -182,60 +184,62 @@ void patient_registration(void) {
     }
 
     p.id = patient_count + 1;
+
     printf("\n===== Patient Registration =====\n");
 
     printf("Enter patient name: ");
-    scanf(" %49[^\n]", p.name);
-
-    printf("Enter age: ");
-    if (scanf("%d", &p.age) != 1 || p.age <= 0) {
-        printf("Invalid age.\n");
+    if (scanf(" %49[^\n]", p.name) != 1) {
+        printf("Invalid name.\n");
         return;
     }
 
-    printf("Enter gender: ");
-    scanf(" %14s", p.gender);
-
-    printf("Enter phone number: ");
-    scanf(" %19s", p.phone);
-
-    printf("Create a password: ");
-scanf(" %29s", p.password);
-    
-    patients[patient_count++] = p;
-    save_data();
-
-    printf("\nRegistration successful! Your Patient ID is: %d\n", p.id);
-}
-int patient_login(void) {
-    int id, i;
-    char password[30];
-
-    printf("\n===== Patient Login =====\n");
-
-    printf("Enter Patient ID: ");
-    if (scanf("%d", &id) != 1) {
-        printf("Invalid Patient ID!\n");
-        return -1;
+    printf("Enter age: ");
+    if (scanf("%d", &p.age) != 1 || p.age < 1 || p.age > 120) {
+        printf("Age must be between 1 and 120.\n");
+        return;
     }
 
-    printf("Enter Password: ");
-    scanf(" %29s", password);
+    printf("Enter gender (Male/Female/Other): ");
+    if (scanf(" %14s", p.gender) != 1 ||
+        (strcmp(p.gender, "Male") != 0 &&
+         strcmp(p.gender, "Female") != 0 &&
+         strcmp(p.gender, "Other") != 0)) {
+        printf("Invalid gender.\n");
+        return;
+    }
 
-    for (i = 0; i < patient_count; i++) {
-        if (patients[i].id == id &&
-            strcmp(patients[i].password, password) == 0) {
+    printf("Enter phone number (11 digits): ");
+    if (scanf(" %19s", p.phone) != 1 || strlen(p.phone) != 11) {
+        printf("Invalid phone number. Enter exactly 11 digits.\n");
+        return;
+    }
 
-            printf("\nLogin Successful!\n");
-            printf("Welcome, %s!\n", patients[i].name);
-
-            return i;
+    for (i = 0; i < 11; i++) {
+        if (p.phone[i] < '0' || p.phone[i] > '9') {
+            valid_phone = 0;
+            break;
         }
     }
 
-    printf("\nInvalid Patient ID or Password!\n");
-    return -1;
+    if (!valid_phone) {
+        printf("Phone number must contain digits only.\n");
+        return;
+    }
+
+    printf("Enter address: ");
+    if (scanf(" %99[^\n]", p.address) != 1) {
+        printf("Invalid address.\n");
+        return;
+    }
+
+    patients[patient_count++] = p;
+    save_data();
+
+    printf("\nRegistration successful!\n");
+    printf("Your Patient ID is: %d\n", p.id);
 }
+
+
 void add_doctor(void) {
     Doctor d = {0};
 
@@ -551,6 +555,7 @@ void admin_menu(void) {
                     printf("Age: %d\n", patients[i].age);
                     printf("Gender: %s\n", patients[i].gender);
                     printf("Phone: %s\n", patients[i].phone);
+                    printf("Address: %s\n", patients[i].address);
                 }
                 break;
             }
