@@ -53,63 +53,91 @@ void cancel_appointment(void);
 void admin_menu(void);
 void patient_menu(void);
 
+
 void load_data(void) {
     FILE *fp;
+    long file_size;
+    long record_count;
 
     /* Load patient records */
     fp = fopen(PATIENT_FILE, "rb");
     if (fp != NULL) {
-        patient_count = (int)fread(
-            patients,
-            sizeof(Patient),
-            MAX_PATIENTS,
-            fp
-        );
+        fseek(fp, 0, SEEK_END);
+        file_size = ftell(fp);
+        rewind(fp);
 
-        if (ferror(fp)) {
-            printf("Error reading patient data.\n");
+        if (file_size < 0 ||
+            file_size % sizeof(Patient) != 0 ||
+            file_size / sizeof(Patient) > MAX_PATIENTS) {
+            printf("Invalid patient data file format.\n");
             patient_count = 0;
-        }
+        } else {
+            record_count = file_size / sizeof(Patient);
 
+            if (fread(patients, sizeof(Patient),
+                      (size_t)record_count, fp) != (size_t)record_count) {
+                printf("Error reading patient data.\n");
+                patient_count = 0;
+            } else {
+                patient_count = (int)record_count;
+            }
+        }
         fclose(fp);
     }
 
     /* Load doctor records */
     fp = fopen(DOCTOR_FILE, "rb");
     if (fp != NULL) {
-        doctor_count = (int)fread(
-            doctors,
-            sizeof(Doctor),
-            MAX_DOCTORS,
-            fp
-        );
+        fseek(fp, 0, SEEK_END);
+        file_size = ftell(fp);
+        rewind(fp);
 
-        if (ferror(fp)) {
-            printf("Error reading doctor data.\n");
+        if (file_size < 0 ||
+            file_size % sizeof(Doctor) != 0 ||
+            file_size / sizeof(Doctor) > MAX_DOCTORS) {
+            printf("Invalid doctor data file format.\n");
             doctor_count = 0;
-        }
+        } else {
+            record_count = file_size / sizeof(Doctor);
 
+            if (fread(doctors, sizeof(Doctor),
+                      (size_t)record_count, fp) != (size_t)record_count) {
+                printf("Error reading doctor data.\n");
+                doctor_count = 0;
+            } else {
+                doctor_count = (int)record_count;
+            }
+        }
         fclose(fp);
     }
 
     /* Load appointment records */
     fp = fopen(APPOINTMENT_FILE, "rb");
     if (fp != NULL) {
-        appointment_count = (int)fread(
-            appointments,
-            sizeof(Appointment),
-            MAX_APPOINTMENTS,
-            fp
-        );
+        fseek(fp, 0, SEEK_END);
+        file_size = ftell(fp);
+        rewind(fp);
 
-        if (ferror(fp)) {
-            printf("Error reading appointment data.\n");
+        if (file_size < 0 ||
+            file_size % sizeof(Appointment) != 0 ||
+            file_size / sizeof(Appointment) > MAX_APPOINTMENTS) {
+            printf("Invalid appointment data file format.\n");
             appointment_count = 0;
-        }
+        } else {
+            record_count = file_size / sizeof(Appointment);
 
+            if (fread(appointments, sizeof(Appointment),
+                      (size_t)record_count, fp) != (size_t)record_count) {
+                printf("Error reading appointment data.\n");
+                appointment_count = 0;
+            } else {
+                appointment_count = (int)record_count;
+            }
+        }
         fclose(fp);
     }
 }
+
 
 void save_data(void) {
     FILE *fp;
@@ -242,6 +270,7 @@ void patient_registration(void) {
 
 void add_doctor(void) {
     Doctor d = {0};
+    d.active = 1;
 
     if (doctor_count >= MAX_DOCTORS) {
         printf("\nDoctor limit reached!\n");
