@@ -123,7 +123,7 @@ Clinic-Appointment-Scheduling-System/
 7. Compile the program:
 
 ```bash
-gcc -std=c99 -Wall -Wextra main.c -o clinic
+gcc -std=c99 -Wall -Wextra main.c Member2_DoctorSchedule/doctor_schedule.c -o clinic
 ```
 
 8. Run the program on Windows:
@@ -139,7 +139,7 @@ gcc -std=c99 -Wall -Wextra main.c -o clinic
 Compile the program:
 
 ```bash
-gcc -std=c99 -Wall -Wextra main.c -o clinic
+gcc -std=c99 -Wall -Wextra main.c Member2_DoctorSchedule/doctor_schedule.c -o clinic
 ```
 
 Run on Windows:
