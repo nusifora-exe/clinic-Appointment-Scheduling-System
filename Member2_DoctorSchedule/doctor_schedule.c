@@ -64,7 +64,19 @@ int readInt(const char *message, int min, int max) {
     }
 }
       void saveDoctors(void) {
-          save_data();
+    FILE *fp = fopen("doctors.dat", "wb");
+
+    if (fp == NULL) {
+        printf("Could not open doctor data file for saving.\n");
+        return;
+    }
+
+    if (fwrite(doctors, sizeof(Doctor),
+               (size_t)doctor_count, fp) != (size_t)doctor_count) {
+        printf("Error saving doctor data.\n");
+    }
+
+    fclose(fp);
 }
 
 typedef struct {

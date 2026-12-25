@@ -124,9 +124,11 @@ Before running the project, make sure the following are installed:
 
 ## Installation and Execution
 
-### 1. Clone the Repository
+- GCC Compiler (MinGW-w64 on Windows).
+- Visual Studio Code or another C-compatible editor.
+- Git.
 
-Open a terminal and run:
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/nusifora-exe/clinic-Appointment-Scheduling-System.git
