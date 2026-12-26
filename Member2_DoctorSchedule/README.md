@@ -35,7 +35,7 @@ Run the program:
 ```
 
 ## Data Storage
-Doctor schedule information is stored in `doctor_schedule.dat`.
+Doctor schedule information is stored in `doctor_schedule.csv`.
 
 ## Module Status
 The basic features have been implemented and tested successfully.
