@@ -63,90 +63,79 @@ int readInt(const char *message, int min, int max) {
                min, max);
     }
 }
-      void saveDoctors(void) {
-    FILE *fp = fopen("doctors.dat", "wb");
+  void saveSchedules(void) {
+    FILE *fp = fopen("doctor_schedules.csv", "w");
 
     if (fp == NULL) {
-        printf("Could not open doctor data file for saving.\n");
+        printf("Could not open schedule CSV file.\n");
         return;
     }
 
-    if (fwrite(doctors, sizeof(Doctor),
-               (size_t)doctor_count, fp) != (size_t)doctor_count) {
-        printf("Error saving doctor data.\n");
+    fprintf(fp, "DoctorID,Day,StartTime,EndTime,Available\n");
+
+    for (int i = 0; i < doctor_count; i++) {
+        for (int j = 0; j < doctors[i].slotCount; j++) {
+
+            Schedule slot = doctors[i].slots[j];
+
+            fprintf(fp, "%d,%s,%s,%s,%d\n",
+                    doctors[i].id,
+                    slot.day,
+                    slot.startTime,
+                    slot.endTime,
+                    slot.available);
+        }
+    }
+
+    fclose(fp);
+} 
+
+int findDoctor(int id);
+
+void loadSchedules(void) {
+    FILE *fp = fopen("doctor_schedules.csv", "r");
+
+    if (fp == NULL) {
+        return;
+    }
+
+    char line[200];
+
+    /* Skip CSV header */
+    fgets(line, sizeof(line), fp);
+
+    while (fgets(line, sizeof(line), fp)) {
+        int doctorID;
+        char day[DAY_LEN];
+        char startTime[TIME_LEN];
+        char endTime[TIME_LEN];
+        int available;
+
+        if (sscanf(line, "%d,%14[^,],%29[^,],%29[^,],%d",
+                   &doctorID, day, startTime, endTime,
+                   &available) != 5) {
+            continue;
+        }
+
+        int index = findDoctor(doctorID);
+
+        if (index == -1 || doctors[index].slotCount >= MAX_SLOTS) {
+            continue;
+        }
+
+        Schedule slot = {0};
+
+        strcpy(slot.day, day);
+        strcpy(slot.startTime, startTime);
+        strcpy(slot.endTime, endTime);
+        slot.available = available;
+
+        doctors[index].slots[doctors[index].slotCount++] = slot;
     }
 
     fclose(fp);
 }
 
-typedef struct {
-    int id;
-    char name[NAME_LEN];
-    char specialization[SPEC_LEN];
-    int active;
-    int slotCount;
-    Schedule slots[MAX_SLOTS];
-} LegacyDoctor;
-
-void migrateLegacyDoctors(void) {
-    FILE *file;
-    int oldCount = 0;
-    LegacyDoctor oldDoctors[MAX_DOCTORS];
-
-    if (doctor_count > 0) {
-        return;
-    }
-
-    file = fopen(
-        "Member2_DoctorSchedule/doctor_schedule_v2.dat", "rb"
-    );
-
-    if (file == NULL) {
-        return;
-    }
-
-    if (fread(&oldCount, sizeof(int), 1, file) != 1 ||
-        oldCount < 0 || oldCount > MAX_DOCTORS) {
-        fclose(file);
-        return;
-    }
-
-    if (fread(oldDoctors, sizeof(LegacyDoctor),
-              oldCount, file) != (size_t)oldCount) {
-        fclose(file);
-        return;
-    }
-
-    fclose(file);
-
-    for (int i = 0; i < oldCount; i++) {
-        if (oldDoctors[i].slotCount < 0 ||
-            oldDoctors[i].slotCount > MAX_SLOTS) {
-            return;
-        }
-    }
-
-    for (int i = 0; i < oldCount; i++) {
-        doctors[i] = (Doctor){0};
-
-        doctors[i].id = oldDoctors[i].id;
-        strcpy(doctors[i].name, oldDoctors[i].name);
-        strcpy(doctors[i].specialization,
-               oldDoctors[i].specialization);
-
-        doctors[i].active = oldDoctors[i].active;
-        doctors[i].slotCount = oldDoctors[i].slotCount;
-
-        for (int j = 0; j < oldDoctors[i].slotCount; j++) {
-            doctors[i].slots[j] = oldDoctors[i].slots[j];
-        }
-    }
-
-    doctor_count = oldCount;
-    save_data();
-
-    printf("\nLegacy doctor schedules migrated successfully!\n");
-}
 
 int findDoctor(int id) {
     for (int i = 0; i < doctor_count; i++) {
@@ -212,7 +201,7 @@ void updateDoctor(void) {
     readText("Enter New Specialization: ",
              doctors[index].specialization, SPEC_LEN);
 
-    saveDoctors();
+    save_data();
 
     printf("Doctor information updated successfully!\n");
 }
@@ -320,7 +309,7 @@ void addSchedule(void) {
 
     doctors[index].slots[doctors[index].slotCount++] = slot;
 
-    saveDoctors();
+    saveSchedules();
 
     printf("Schedule added successfully!\n");
 }
@@ -389,7 +378,7 @@ void manageAvailability(void) {
 
     doctors[index].slots[slotNo - 1].available = (status == 1);
 
-    saveDoctors();
+    saveSchedules();
 
     printf("Availability updated successfully!\n");
 }
@@ -430,7 +419,7 @@ void deleteSchedule(void) {
 
     doctors[index].slotCount--;
 
-    saveDoctors();
+    saveSchedules();
 
     printf("Schedule deleted successfully!\n");
 }
