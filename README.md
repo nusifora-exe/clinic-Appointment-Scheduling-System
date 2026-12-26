@@ -1,295 +1,225 @@
-&#x20;\<div align="center">
-
 # Clinic Appointment Scheduling System
 
-### A C-Based Clinic Management Application
+**A C-Based Clinic Management Application**
 
-**TEAM NOVA CORE | ACADEMIC CAPSTONE PROJECT**
-
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/Project-Academic%20Capstone-blue?style=for-the-badge](https://img.shields.io/badge/Project-Academic%20Capstone-blue?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge\&logo=c)" />
-&#x20; \<img src="[https://img.shields.io/badge/Standard-C99-orange?style=for-the-badge](https://img.shields.io/badge/Standard-C99-orange?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Compiler-GCC-green?style=for-the-badge&logo=gnu](https://img.shields.io/badge/Compiler-GCC-green?style=for-the-badge\&logo=gnu)" />
-&#x20; \<img src="[https://img.shields.io/badge/Editor-VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode](https://img.shields.io/badge/Editor-VS%20Code-007ACC?style=for-the-badge\&logo=visualstudiocode)" />
-&#x20; \<img src="[https://img.shields.io/badge/Version%20Control-GitHub-black?style=for-the-badge&logo=github](https://img.shields.io/badge/Version%20Control-GitHub-black?style=for-the-badge\&logo=github)" />
-\</p>
-
-**A Console-Based Clinic Management and Appointment Scheduling Application**
-
-Developed using C Programming, File Handling, and Modular Programming.
-
-\</div>
+**Team NOVA CORE**
+Software Engineering Capstone Project
+Daffodil International University
 
 ---
 
-## Table of Contents
+## Project Overview
 
-- [About the Project](#about-the-project)
-- [Project Objectives](#project-objectives)
-- [Key Features](#key-features)
-- [System Modules](#system-modules)
-- [Technology Stack](#technology-stack)
-- [C Programming Concepts](#c-programming-concepts)
-- [Project Structure](#project-structure)
-- [Installation and Setup](#installation-and-setup)
-- [How to Run](#how-to-run)
-- [Data Storage](#data-storage)
-- [Future Improvements](#future-improvements)
-- [Project Team](#project-team)
-- [Project Supervisor](#project-supervisor)
-- [Academic Information](#academic-information)
-- [Acknowledgement](#acknowledgement)
+The Clinic Appointment Scheduling System is a console-based application developed using the C programming language. The system is designed to simplify clinic operations by managing patient registration, doctor information, doctor schedules, and appointment booking.
 
----
-
-## About the Project
-
-The **Clinic Appointment Scheduling System** is a console-based application developed using the C programming language to simplify and organize clinic management and appointment scheduling.
-
-The system provides facilities to manage doctor information, patient records, doctor schedules, availability, and appointments.
-
-It uses CSV-based file handling to store and retrieve information locally, allowing records to remain available even after the program is closed.
-
-This project is developed as an academic capstone project by **Team NOVA CORE**.
-
-## Project Objectives
-
-- Simplify the clinic appointment scheduling process.
-- Organize patient registration and information management.
-- Maintain doctor profiles and specialization details.
-- Manage doctor schedules and available time slots.
-- Reduce scheduling conflicts.
-- Store and retrieve records using CSV file handling.
-- Apply fundamental C programming concepts to a practical application.
-- Develop teamwork and collaborative software development skills.
+The application provides separate portals for administrators and patients. It uses CSV files for data storage and demonstrates fundamental C programming concepts, including structures, functions, arrays, strings, conditional statements, loops, and file handling.
 
 ## Key Features
 
-### Doctor Management
-
-- Add doctor information.
-- View registered doctors.
-- Search doctor records.
-- Update doctor information.
-- Manage doctor availability.
-
-### Patient Management
+### 1. Patient Management
 
 - Register new patients.
-- Store patient information.
-- View patient records.
+- Automatically generate Patient IDs.
+- Collect patient name, age, gender, phone number, and address.
+- Validate patient information during registration.
+- Maintain patient records.
 
-### Appointment Management
+### 2. Doctor Management
 
-- Book clinic appointments.
-- View appointment information.
-- Search appointment records.
-- Cancel appointments.
-- Maintain appointment status.
+- Add new doctors.
+- View registered doctors.
+- Manage doctor information.
+- Maintain doctor availability status.
 
-### Doctor Schedule Management
+### 3. Doctor Schedule Management
 
+- View registered doctors.
+- Search doctors by ID.
+- Update doctor information.
 - Add doctor schedules.
-- View available schedules.
+- View doctor schedules.
 - Manage time-slot availability.
-- Update doctor schedule information.
+- Delete doctor schedules.
 - Detect overlapping schedule conflicts.
 
-### File Management
+### 4. Appointment Management
 
-- Store information in CSV files.
-- Retrieve saved records when the application starts.
-- Update stored information when records change.
-- Maintain data between program executions.
+- Book appointments with available doctors.
+- View appointment information.
+- Search appointments by appointment ID.
+- Cancel appointments.
+- Prevent double booking for the same doctor, date, and time slot.
 
-## System Modules
+### 5. Administrator Portal
 
-The project is organized into functional modules to support structured development and easier maintenance.
+- Access administrative functions.
+- Add and manage doctors.
+- View registered patients.
+- View all appointments.
+- Search and cancel appointments.
+- Access Doctor Schedule Management.
 
-| Module                     | Description                                       |
-| -------------------------- | ------------------------------------------------- |
-| Administrator              | Administrative operations and record management   |
-| Patient Management         | Patient registration and records                  |
-| Doctor Management          | Doctor information and profiles                   |
-| Doctor Schedule Management | Doctor working days, time slots, and availability |
-| Appointment Management     | Appointment booking, searching, and cancellation  |
+### 6. Patient Portal
 
-## Technology Stack
+- Register as a new patient.
+- View available doctors.
+- Book appointments.
+- Search appointment information.
+- Cancel appointments.
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/C-Programming%20Language-00599C?style=flat-square&logo=c](https://img.shields.io/badge/C-Programming%20Language-00599C?style=flat-square\&logo=c)" />   \<img src="[https://img.shields.io/badge/GCC-Compiler-A42E2B?style=flat-square&logo=gnu](https://img.shields.io/badge/GCC-Compiler-A42E2B?style=flat-square\&logo=gnu)" />   \<img src="[https://img.shields.io/badge/VS%20Code-Code%20Editor-007ACC?style=flat-square&logo=visualstudiocode](https://img.shields.io/badge/VS%20Code-Code%20Editor-007ACC?style=flat-square\&logo=visualstudiocode)" />   \<img src="[https://img.shields.io/badge/Git-Version%20Control-F05032?style=flat-square&logo=git](https://img.shields.io/badge/Git-Version%20Control-F05032?style=flat-square\&logo=git)" />   \<img src="[https://img.shields.io/badge/GitHub-Collaboration-181717?style=flat-square&logo=github](https://img.shields.io/badge/GitHub-Collaboration-181717?style=flat-square\&logo=github)" /> \</p>
+## Application Modules
 
-| Technology         | Purpose                        |
-| ------------------ | ------------------------------ |
-| C                  | Core programming language      |
-| C99                | Programming standard           |
-| GCC                | Compilation                    |
-| Visual Studio Code | Code editor                    |
-| CSV File Handling  | Local data storage             |
-| Git                | Version control                |
-| GitHub             | Code hosting and collaboration |
-| Trello             | Task management                |
-| Slack              | Team communication             |
+The system consists of the following major modules:
+
+| Module                     | Description                                                           |
+| -------------------------- | --------------------------------------------------------------------- |
+| Patient Registration       | Patient information collection, validation, and registration          |
+| Doctor Management          | Doctor profile and information management                             |
+| Doctor Schedule Management | Doctor schedules and time-slot availability                           |
+| Appointment Management     | Appointment booking, searching, cancellation, and conflict prevention |
+| Administrator Management   | Administrative operations and record management                       |
+
+## Application Menus
+
+The application provides the following menu sections:
+
+- Main Menu
+- Administrator Portal
+- Patient Portal
+- Doctor Schedule Management
+
+## Technologies Used
+
+| Technology             | Purpose                               |
+| ---------------------- | ------------------------------------- |
+| C Programming Language | Application development               |
+| C99 Standard           | Programming standard                  |
+| GCC Compiler           | Compilation                           |
+| Visual Studio Code     | Development environment               |
+| CSV Files              | Data storage                          |
+| Git                    | Version control                       |
+| GitHub                 | Source code hosting and collaboration |
 
 ## C Programming Concepts
 
-The application uses several fundamental C programming concepts:
+The project demonstrates the practical implementation of:
 
 - Structures (`struct`)
 - Functions
 - Arrays
 - Strings
-- Conditional statements
+- Conditional Statements
 - Loops
-- Strings
-- File handling
-- Modular programming
+- File Handling
+- Data Validation
+- Modular Programming
 
 ## Project Structure
 
-The main integrated application and the active Doctor Schedule module are organized as follows:
-
 ```text
-Clinic-Appointment-Scheduling-System/
+clinic-Appointment-Scheduling-System/
 │
-├── README.md
-├── LICENSE
-├── .gitignore
 ├── main.c
 │
 ├── Member2_DoctorSchedule/
 │   ├── doctor_schedule.c
-│   └── doctor_schedule.h
+│   ├── doctor_schedule.h
+│   └── README.md
+│
+├── Patient_Registration_Module/
 │
 ├── patients.csv
 ├── doctors.csv
 ├── appointments.csv
-└── doctor_schedules.csv
+├── doctor_schedules.csv
+│
+├── README.md
+└── LICENSE
 ```
 
-**Note:** CSV data files are generated and updated by the application during execution. Their availability depends on the application's data-saving operations.
+## Data Storage
 
-## Installation and Setup
+The application uses CSV (Comma-Separated Values) files to store and retrieve information.
+
+| File Name              | Description                        |
+| ---------------------- | ---------------------------------- |
+| `patients.csv`         | Stores patient records             |
+| `doctors.csv`          | Stores doctor information          |
+| `appointments.csv`     | Stores appointment records         |
+| `doctor_schedules.csv` | Stores doctor schedule information |
+
+CSV file handling helps preserve records between program executions.
+
+## Installation and Execution
 
 ### Prerequisites
 
-Before running the application, make sure you have:
+Make sure the following tools are installed:
 
-- Windows, Linux, or macOS.
-- GCC compiler installed.
-- Visual Studio Code or another C code editor.
-- Git installed.
+- GCC Compiler
+- Visual Studio Code
+- Git
+- Windows PowerShell or another terminal
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/nusifora-exe/clinic-Appointment-Scheduling-System.git
 ```
 
-### 2. Navigate to the Project Folder
+### Step 2: Open the Project Directory
 
 ```bash
 cd clinic-Appointment-Scheduling-System
 ```
 
-### Compile the Project
-
-Open the project root directory in the terminal and execute:
+### Step 3: Compile the Project
 
 ```bash
 gcc -std=c99 -Wall -Wextra main.c Member2_DoctorSchedule/doctor_schedule.c -o clinic
 ```
 
-## How to Run
+### Step 4: Run the Application
 
-**Windows (PowerShell):**
+For Windows:
 
 ```powershell
 .\clinic.exe
 ```
 
-**Linux / macOS:**
+## Team Information
 
-```bash
-./clinic
-```
+**Team NOVA CORE**
 
-The application will display the main menu, from which users can access the available system operations.
+The project was collaboratively developed by five team members as part of the Software Engineering Capstone Project at Daffodil International University.
 
-## Data Storage
-
-The application uses CSV (Comma-Separated Values) files for local data storage.
-
-| CSV File               | Stored Information                                            |
-| ---------------------- | ------------------------------------------------------------- |
-| `patients.csv`         | Patient ID, name, age, gender, phone, and address             |
-| `doctors.csv`          | Doctor ID, name, specialization, available time, and status   |
-| `appointments.csv`     | Appointment ID, patient ID, doctor ID, date, time, and status |
-| `doctor_schedules.csv` | Doctor ID, day, start time, end time, and availability        |
-
-The application reads saved records when it starts and updates the corresponding files when data changes.
-
-This approach provides simple and persistent local storage without requiring an external database management system.
-
-![Nusrat Shifa](https://github.com/nusifora-exe.png)
-
-Potential improvements for future development include:
-
-- Enhanced patient authentication.
-- Improved administrative security.
-- More comprehensive date and time validation.
-- Advanced appointment reporting.
-- Automated appointment reminders.
-- Graphical user interface (GUI).
-- Database integration.
-
-![Zannatul Mowya Iramoni](https://github.com/zmiramoni.png)
-
-[GitHub Profile](https://github.com/zmiramoni)
-
-## Project Team
-
-\<div align="center">
-
-### TEAM NOVA CORE
-
-![Shah Tasnim Abid](https://github.com/shahabid75.png)
-
-\<table> \<tr> \<td align="center"> \<a href="[https://github.com/nusifora-exe](https://github.com/nusifora-exe)"> \<img src="[https://github.com/nusifora-exe.png](https://github.com/nusifora-exe.png)" width="110" alt="Nusrat Shifa"/> \<br/>\<b>Nusrat Shifa\</b> \</a> \<br/>Team Leader \</td> \<td align="center"> \<a href="[https://github.com/zmiramoni](https://github.com/zmiramoni)"> \<img src="[https://github.com/zmiramoni.png](https://github.com/zmiramoni.png)" width="110" alt="Zannatul Mowya Iramoni"/> \<br/>\<b>Zannatul Mowya Iramoni\</b> \</a> \<br/>Member 2 \</td> \<td align="center"> \<a href="[https://github.com/shahabid75](https://github.com/shahabid75)"> \<img src="[https://github.com/shahabid75.png](https://github.com/shahabid75.png)" width="110" alt="Shah Tasnim Abid"/> \<br/>\<b>Shah Tasnim Abid\</b> \</a> \<br/>Team Member \</td> \</tr> \<tr> \<td align="center"> \<a href="[https://github.com/Rakibul78600](https://github.com/Rakibul78600)"> \<img src="[https://github.com/Rakibul78600.png](https://github.com/Rakibul78600.png)" width="110" alt="Md. Rakibul Islam"/> \<br/>\<b>Md. Rakibul Islam\</b> \</a> \<br/>Team Member \</td> \<td align="center"> \<a href="[https://github.com/sornabyte](https://github.com/sornabyte)"> \<img src="[https://github.com/sornabyte.png](https://github.com/sornabyte.png)" width="110" alt="Shorna Islam"/> \<br/>\<b>Shorna Islam\</b> \</a> \<br/>Team Member \</td> \<td>\</td> \</tr> \</table>
-
-\</div>
+\<table>   \<tr>     \<td align="center">       \<a href="[https://github.com/nusifora-exe](https://github.com/nusifora-exe)">         \<img src="[https://github.com/nusifora-exe.png](https://github.com/nusifora-exe.png)" width="120" height="120" alt="Nusrat Shifa"/>         \<br/>         \<strong>Nusrat Shifa\</strong>       \</a>       \<br/>       \<sub>GitHub Profile\</sub>     \</td>     \<td align="center">       \<a href="[https://github.com/ZMIramoni](https://github.com/ZMIramoni)">         \<img src="[https://github.com/ZMIramoni.png](https://github.com/ZMIramoni.png)" width="120" height="120" alt="Zamnatul Mowya Iramoni"/>         \<br/>         \<strong>Zamnatul Mowya Iramoni\</strong>       \</a>       \<br/>       \<sub>GitHub Profile\</sub>     \</td>     \<td align="center">       \<a href="[https://github.com/shahabid75](https://github.com/shahabid75)">         \<img src="[https://github.com/shahabid75.png](https://github.com/shahabid75.png)" width="120" height="120" alt="Shah Tasnim Abid"/>         \<br/>         \<strong>Shah Tasnim Abid\</strong>       \</a>       \<br/>       \<sub>GitHub Profile\</sub>     \</td>   \</tr>   \<tr>     \<td align="center">       \<a href="[https://github.com/sornabyte](https://github.com/sornabyte)">         \<img src="[https://github.com/sornabyte.png](https://github.com/sornabyte.png)" width="120" height="120" alt="Sorna Islam"/>         \<br/>         \<strong>Sorna Islam\</strong>       \</a>       \<br/>       \<sub>GitHub Profile\</sub>     \</td>     \<td align="center">       \<a href="[https://github.com/Rakibul78600](https://github.com/Rakibul78600)">         \<img src="[https://github.com/Rakibul78600.png](https://github.com/Rakibul78600.png)" width="120" height="120" alt="Rakibul Islam"/>         \<br/>         \<strong>Rakibul Islam\</strong>       \</a>       \<br/>       \<sub>GitHub Profile\</sub>     \</td>   \</tr> \</table>
 
 ## Project Supervisor
 
-\<div align="center">
-
-\<a href="[https://github.com/MehediHFaysal](https://github.com/MehediHFaysal)"> \<img src="[https://github.com/MehediHFaysal.png](https://github.com/MehediHFaysal.png)" width="130" alt="Mehedi Hasan Faysal"/> \<br/>\<b>Mehedi Hasan Faysal\</b> \</a>
-
-\<br/>Project Supervisor
-
-\</div>
+\<table>   \<tr>     \<td align="center">       \<a href="[https://github.com/MehediHFaysal/MahdiBuilds](https://github.com/MehediHFaysal/MahdiBuilds)">         \<img src="[https://github.com/MehediHFaysal.png](https://github.com/MehediHFaysal.png)" width="130" height="130" alt="Project Supervisor"/>         \<br/>         \<strong>Project Supervisor\</strong>       \</a>       \<br/>       \<sub>\<a href="[https://github.com/MehediHFaysal/MahdiBuilds](https://github.com/MehediHFaysal/MahdiBuilds)">GitHub Repository: MahdiBuilds\</a>\</sub>     \</td>   \</tr> \</table>
 
 ## Academic Information
 
-| Category             | Details                              |
-| -------------------- | ------------------------------------ |
-| Project Name         | Clinic Appointment Scheduling System |
-| Team Name            | NOVA CORE                            |
-| Project Type         | Academic Capstone Project            |
-| Programming Language | C                                    |
-| Course               | Capstone Project                     |
-| Supervisor           | Mehedi Hasan Faysal                  |
+| Category             | Information                           |
+| -------------------- | ------------------------------------- |
+| Institution          | Daffodil International University     |
+| Project Title        | Clinic Appointment Scheduling System  |
+| Project Type         | Software Engineering Capstone Project |
+| Programming Language | C                                     |
+| Programming Standard | C99                                   |
+| Team Name            | NOVA CORE                             |
+| Supervisor           | Project Supervisor                    |
+
+## Conclusion
+
+The Clinic Appointment Scheduling System demonstrates how fundamental C programming concepts can be applied to develop a practical clinic management application.
+
+The system provides essential functionalities for patient registration, doctor management, schedule management, and appointment handling through a simple console-based interface.
+
+This project also provides practical experience in teamwork, modular programming, file handling, data validation, debugging, and collaborative software development.
 
 ---
 
-## Acknowledgement
-
-This project is a collaborative effort by **Team NOVA CORE**. Through this project, the team aims to strengthen practical programming skills, teamwork, problem-solving abilities, and software development knowledge.
-
-\<div align="center">
-
 **Developed by Team NOVA CORE**
-
-*Clinic Appointment Scheduling System*
-
-\</div>
+**Daffodil International University**
