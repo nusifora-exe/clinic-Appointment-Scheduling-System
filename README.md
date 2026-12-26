@@ -136,9 +136,9 @@ The project is organized into functional modules to support structured developme
 The application uses several fundamental C programming concepts:
 
 - Structures (`struct`)
-- Arrays
 - Functions
-- Pointers
+- Arrays
+- Strings
 - Conditional statements
 - Loops
 - Strings
@@ -192,12 +192,12 @@ git clone https://github.com/nusifora-exe/clinic-Appointment-Scheduling-System.g
 cd clinic-Appointment-Scheduling-System
 ```
 
-### 3. Compile the Integrated Application
+### Compile the Project
 
 Open the project root directory in the terminal and execute:
 
 ```bash
-gcc -std=c99 -Wall -Wextra main.c Member2_DoctorSchedule/doctor_schedule.c -o clinic.exe
+gcc -std=c99 -Wall -Wextra main.c Member2_DoctorSchedule/doctor_schedule.c -o clinic
 ```
 
 ## How to Run
@@ -231,7 +231,7 @@ The application reads saved records when it starts and updates the corresponding
 
 This approach provides simple and persistent local storage without requiring an external database management system.
 
-## Future Improvements
+![Nusrat Shifa](https://github.com/nusifora-exe.png)
 
 Potential improvements for future development include:
 
@@ -243,7 +243,9 @@ Potential improvements for future development include:
 - Graphical user interface (GUI).
 - Database integration.
 
----
+![Zannatul Mowya Iramoni](https://github.com/zmiramoni.png)
+
+[GitHub Profile](https://github.com/zmiramoni)
 
 ## Project Team
 
@@ -251,7 +253,7 @@ Potential improvements for future development include:
 
 ### TEAM NOVA CORE
 
-**Meet the team behind the project.**
+![Shah Tasnim Abid](https://github.com/shahabid75.png)
 
 \<table> \<tr> \<td align="center"> \<a href="[https://github.com/nusifora-exe](https://github.com/nusifora-exe)"> \<img src="[https://github.com/nusifora-exe.png](https://github.com/nusifora-exe.png)" width="110" alt="Nusrat Shifa"/> \<br/>\<b>Nusrat Shifa\</b> \</a> \<br/>Team Leader \</td> \<td align="center"> \<a href="[https://github.com/zmiramoni](https://github.com/zmiramoni)"> \<img src="[https://github.com/zmiramoni.png](https://github.com/zmiramoni.png)" width="110" alt="Zannatul Mowya Iramoni"/> \<br/>\<b>Zannatul Mowya Iramoni\</b> \</a> \<br/>Member 2 \</td> \<td align="center"> \<a href="[https://github.com/shahabid75](https://github.com/shahabid75)"> \<img src="[https://github.com/shahabid75.png](https://github.com/shahabid75.png)" width="110" alt="Shah Tasnim Abid"/> \<br/>\<b>Shah Tasnim Abid\</b> \</a> \<br/>Team Member \</td> \</tr> \<tr> \<td align="center"> \<a href="[https://github.com/Rakibul78600](https://github.com/Rakibul78600)"> \<img src="[https://github.com/Rakibul78600.png](https://github.com/Rakibul78600.png)" width="110" alt="Md. Rakibul Islam"/> \<br/>\<b>Md. Rakibul Islam\</b> \</a> \<br/>Team Member \</td> \<td align="center"> \<a href="[https://github.com/sornabyte](https://github.com/sornabyte)"> \<img src="[https://github.com/sornabyte.png](https://github.com/sornabyte.png)" width="110" alt="Shorna Islam"/> \<br/>\<b>Shorna Islam\</b> \</a> \<br/>Team Member \</td> \<td>\</td> \</tr> \</table>
 

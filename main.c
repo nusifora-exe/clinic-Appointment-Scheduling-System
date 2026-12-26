@@ -7,10 +7,6 @@
 
 #define MAX_APPOINTMENTS 1000
 
-#define PATIENT_FILE "patients.dat"
-#define DOCTOR_FILE "doctors.dat"
-#define APPOINTMENT_FILE "appointments.dat"
-
 
 typedef struct {
     int id;
@@ -56,84 +52,75 @@ void patient_menu(void);
 
 void load_data(void) {
     FILE *fp;
-    long file_size;
-    long record_count;
+    char line[300];
+
+    patient_count = 0;
+    doctor_count = 0;
+    appointment_count = 0;
 
     /* Load patient records */
-    fp = fopen(PATIENT_FILE, "rb");
+    fp = fopen("patients.csv", "r");
+
     if (fp != NULL) {
-        fseek(fp, 0, SEEK_END);
-        file_size = ftell(fp);
-        rewind(fp);
+        fgets(line, sizeof(line), fp); /* Skip header */
 
-        if (file_size < 0 ||
-            file_size % sizeof(Patient) != 0 ||
-            file_size / sizeof(Patient) > MAX_PATIENTS) {
-            printf("Invalid patient data file format.\n");
-            patient_count = 0;
-        } else {
-            record_count = file_size / sizeof(Patient);
+        while (fgets(line, sizeof(line), fp)) {
+            Patient p = {0};
 
-            if (fread(patients, sizeof(Patient),
-                      (size_t)record_count, fp) != (size_t)record_count) {
-                printf("Error reading patient data.\n");
-                patient_count = 0;
-            } else {
-                patient_count = (int)record_count;
+            if (sscanf(line, "%d,%49[^,],%d,%14[^,],%19[^,],%99[^\n]",
+                       &p.id, p.name, &p.age,
+                       p.gender, p.phone, p.address) == 6) {
+
+                if (patient_count < MAX_PATIENTS) {
+                    patients[patient_count++] = p;
+                }
             }
         }
+
         fclose(fp);
     }
 
     /* Load doctor records */
-    fp = fopen(DOCTOR_FILE, "rb");
+    fp = fopen("doctors.csv", "r");
+
     if (fp != NULL) {
-        fseek(fp, 0, SEEK_END);
-        file_size = ftell(fp);
-        rewind(fp);
+        fgets(line, sizeof(line), fp); /* Skip header */
 
-        if (file_size < 0 ||
-            file_size % sizeof(Doctor) != 0 ||
-            file_size / sizeof(Doctor) > MAX_DOCTORS) {
-            printf("Invalid doctor data file format.\n");
-            doctor_count = 0;
-        } else {
-            record_count = file_size / sizeof(Doctor);
+        while (fgets(line, sizeof(line), fp)) {
+            Doctor d = {0};
 
-            if (fread(doctors, sizeof(Doctor),
-                      (size_t)record_count, fp) != (size_t)record_count) {
-                printf("Error reading doctor data.\n");
-                doctor_count = 0;
-            } else {
-                doctor_count = (int)record_count;
+            if (sscanf(line, "%d,%49[^,],%49[^,],%29[^,],%d",
+                       &d.id, d.name, d.specialization,
+                       d.available_time, &d.active) == 5) {
+
+                if (doctor_count < MAX_DOCTORS) {
+                    doctors[doctor_count++] = d;
+                }
             }
         }
+
         fclose(fp);
     }
 
     /* Load appointment records */
-    fp = fopen(APPOINTMENT_FILE, "rb");
+    fp = fopen("appointments.csv", "r");
+
     if (fp != NULL) {
-        fseek(fp, 0, SEEK_END);
-        file_size = ftell(fp);
-        rewind(fp);
+        fgets(line, sizeof(line), fp); /* Skip header */
 
-        if (file_size < 0 ||
-            file_size % sizeof(Appointment) != 0 ||
-            file_size / sizeof(Appointment) > MAX_APPOINTMENTS) {
-            printf("Invalid appointment data file format.\n");
-            appointment_count = 0;
-        } else {
-            record_count = file_size / sizeof(Appointment);
+        while (fgets(line, sizeof(line), fp)) {
+            Appointment a = {0};
 
-            if (fread(appointments, sizeof(Appointment),
-                      (size_t)record_count, fp) != (size_t)record_count) {
-                printf("Error reading appointment data.\n");
-                appointment_count = 0;
-            } else {
-                appointment_count = (int)record_count;
+            if (sscanf(line, "%d,%d,%d,%19[^,],%19[^,],%d",
+                       &a.id, &a.patient_id, &a.doctor_id,
+                       a.date, a.time, &a.status) == 6) {
+
+                if (appointment_count < MAX_APPOINTMENTS) {
+                    appointments[appointment_count++] = a;
+                }
             }
         }
+
         fclose(fp);
     }
 }
@@ -143,63 +130,67 @@ void save_data(void) {
     FILE *fp;
 
     /* Save patient records */
-    fp = fopen(PATIENT_FILE, "wb");
-    if (fp != NULL) {
-        size_t written = fwrite(
-            patients,
-            sizeof(Patient),
-            (size_t)patient_count,
-            fp
-        );
+    fp = fopen("patients.csv", "w");
 
-        if (written != (size_t)patient_count) {
-            printf("Error saving patient data.\n");
+    if (fp != NULL) {
+        fprintf(fp, "ID,Name,Age,Gender,Phone,Address\n");
+
+        for (int i = 0; i < patient_count; i++) {
+            fprintf(fp, "%d,%s,%d,%s,%s,%s\n",
+                    patients[i].id,
+                    patients[i].name,
+                    patients[i].age,
+                    patients[i].gender,
+                    patients[i].phone,
+                    patients[i].address);
         }
 
         fclose(fp);
     } else {
-        printf("Could not open patient data file for saving.\n");
+        printf("Could not save patient data.\n");
     }
 
     /* Save doctor records */
-    fp = fopen(DOCTOR_FILE, "wb");
-    if (fp != NULL) {
-        size_t written = fwrite(
-            doctors,
-            sizeof(Doctor),
-            (size_t)doctor_count,
-            fp
-        );
+    fp = fopen("doctors.csv", "w");
 
-        if (written != (size_t)doctor_count) {
-            printf("Error saving doctor data.\n");
+    if (fp != NULL) {
+        fprintf(fp, "ID,Name,Specialization,AvailableTime,Active\n");
+
+        for (int i = 0; i < doctor_count; i++) {
+            fprintf(fp, "%d,%s,%s,%s,%d\n",
+                    doctors[i].id,
+                    doctors[i].name,
+                    doctors[i].specialization,
+                    doctors[i].available_time,
+                    doctors[i].active);
         }
 
         fclose(fp);
     } else {
-        printf("Could not open doctor data file for saving.\n");
+        printf("Could not save doctor data.\n");
     }
 
     /* Save appointment records */
-    fp = fopen(APPOINTMENT_FILE, "wb");
-    if (fp != NULL) {
-        size_t written = fwrite(
-            appointments,
-            sizeof(Appointment),
-            (size_t)appointment_count,
-            fp
-        );
+    fp = fopen("appointments.csv", "w");
 
-        if (written != (size_t)appointment_count) {
-            printf("Error saving appointment data.\n");
+    if (fp != NULL) {
+        fprintf(fp, "ID,PatientID,DoctorID,Date,Time,Status\n");
+
+        for (int i = 0; i < appointment_count; i++) {
+            fprintf(fp, "%d,%d,%d,%s,%s,%d\n",
+                    appointments[i].id,
+                    appointments[i].patient_id,
+                    appointments[i].doctor_id,
+                    appointments[i].date,
+                    appointments[i].time,
+                    appointments[i].status);
         }
 
         fclose(fp);
     } else {
-        printf("Could not open appointment data file for saving.\n");
+        printf("Could not save appointment data.\n");
     }
 }
-
 
 void patient_registration(void) {
     Patient p = {0};
@@ -661,8 +652,9 @@ void patient_menu(void) {
 int main(void) {
     int choice;
 
-    load_data();
-    migrateLegacyDoctors();
+   load_data();
+loadSchedules();
+
 
     while (1) {
         printf("\n\n");

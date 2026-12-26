@@ -30,6 +30,7 @@ extern Doctor doctors[MAX_DOCTORS];
 extern int doctor_count;
 
 void doctorMenu(void);
-void migrateLegacyDoctors(void);
+void loadSchedules(void);
+
 
 #endif
