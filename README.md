@@ -1,20 +1,50 @@
-# Clinic Appointment Scheduling System
+# 🏥 CLINIC APPOINTMENT SCHEDULING SYSTEM
 
-**A C-Based Clinic Management Application**
+\<p align="center">
+&#x20; \<img src="[https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=25&duration=3000&pause=1000&color=2563EB&center=true&vCenter=true&width=850&lines=Clinic+Appointment+Scheduling+System;A+C-Based+Clinic+Management+Application;Software+Engineering+Capstone+Project](https://readme-typing-svg.demolab.com?font=JetBrains+Mono\&weight=700\&size=25\&duration=3000\&pause=1000\&color=2563EB\&center=true\&vCenter=true\&width=850\&lines=Clinic+Appointment+Scheduling+System;A+C-Based+Clinic+Management+Application;Software+Engineering+Capstone+Project)" alt="Typing SVG"/>
+\</p>
 
-**Team NOVA CORE**
-Software Engineering Capstone Project
-Daffodil International University
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge\&logo=c\&logoColor=white)" alt="C"/>
+&#x20; \<img src="[https://img.shields.io/badge/Standard-C99-blue?style=for-the-badge](https://img.shields.io/badge/Standard-C99-blue?style=for-the-badge)" alt="C99"/>
+&#x20; \<img src="[https://img.shields.io/badge/Compiler-GCC-red?style=for-the-badge&logo=gnu](https://img.shields.io/badge/Compiler-GCC-red?style=for-the-badge\&logo=gnu)" alt="GCC"/>
+&#x20; \<img src="[https://img.shields.io/badge/IDE-VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/IDE-VS_Code-007ACC?style=for-the-badge\&logo=visualstudiocode\&logoColor=white)" alt="VS Code"/>
+&#x20; \<img src="[https://img.shields.io/badge/Version_Control-Git-F05032?style=for-the-badge&logo=git&logoColor=white](https://img.shields.io/badge/Version_Control-Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)" alt="Git"/>
+\</p>
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Project-Software_Engineering_Capstone-8A2BE2?style=flat-square](https://img.shields.io/badge/Project-Software_Engineering_Capstone-8A2BE2?style=flat-square)" alt="Capstone"/>
+&#x20; \<img src="[https://img.shields.io/badge/Storage-CSV_Files-2EA44F?style=flat-square](https://img.shields.io/badge/Storage-CSV_Files-2EA44F?style=flat-square)" alt="CSV Storage"/>
+&#x20; \<img src="[https://img.shields.io/badge/Application-Console_Based-orange?style=flat-square](https://img.shields.io/badge/Application-Console_Based-orange?style=flat-square)" alt="Console Based"/>
+\</p>
+
+\<p align="center">
+&#x20; \<strong>TEAM NOVA CORE\</strong>\<br/>
+&#x20; Daffodil International University
+\</p>
 
 ---
 
-## Project Overview
+## 📌 Project Overview
 
-The Clinic Appointment Scheduling System is a console-based application developed using the C programming language. The system is designed to simplify clinic operations by managing patient registration, doctor information, doctor schedules, and appointment booking.
+The **Clinic Appointment Scheduling System** is a console-based application developed using the C programming language as part of a Software Engineering Capstone Project.
 
-The application provides separate portals for administrators and patients. It uses CSV files for data storage and demonstrates fundamental C programming concepts, including structures, functions, arrays, strings, conditional statements, loops, and file handling.
+The system is designed to simplify clinic operations by managing patient registration, doctor information, doctor schedules, and appointment booking.
 
-## Key Features
+It provides separate portals for administrators and patients. The application uses CSV files for data storage and demonstrates fundamental C programming concepts, including structures, functions, arrays, strings, conditional statements, loops, and file handling.
+
+## 🎯 Project Objectives
+
+- Develop an organized clinic management application.
+- Implement patient registration with input validation.
+- Manage doctor information and availability.
+- Organize doctor schedules and time slots.
+- Simplify appointment booking and cancellation.
+- Prevent double booking of doctor appointment slots.
+- Store and retrieve records using CSV file handling.
+- Apply fundamental C programming concepts in a practical project.
+
+## ✨ Key Features
 
 ### 1. Patient Management
 
@@ -46,8 +76,9 @@ The application provides separate portals for administrators and patients. It us
 
 - Book appointments with available doctors.
 - View appointment information.
-- Search appointments by appointment ID.
+- Search appointments by Appointment ID.
 - Cancel appointments.
+- Check doctor availability.
 - Prevent double booking for the same doctor, date, and time slot.
 
 ### 5. Administrator Portal
@@ -67,9 +98,9 @@ The application provides separate portals for administrators and patients. It us
 - Search appointment information.
 - Cancel appointments.
 
-## Application Modules
+---
 
-The system consists of the following major modules:
+## 🧩 Application Modules
 
 | Module                     | Description                                                           |
 | -------------------------- | --------------------------------------------------------------------- |
@@ -79,7 +110,7 @@ The system consists of the following major modules:
 | Appointment Management     | Appointment booking, searching, cancellation, and conflict prevention |
 | Administrator Management   | Administrative operations and record management                       |
 
-## Application Menus
+## 🖥️ Application Menus
 
 The application provides the following menu sections:
 
@@ -88,7 +119,15 @@ The application provides the following menu sections:
 - Patient Portal
 - Doctor Schedule Management
 
-## Technologies Used
+## 🛠️ Technologies & Tools
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white](https://img.shields.io/badge/C-00599C?style=for-the-badge\&logo=c\&logoColor=white)" alt="C"/>
+&#x20; \<img src="[https://img.shields.io/badge/GCC-Compiler-red?style=for-the-badge&logo=gnu](https://img.shields.io/badge/GCC-Compiler-red?style=for-the-badge\&logo=gnu)" alt="GCC"/>
+&#x20; \<img src="[https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge\&logo=visualstudiocode\&logoColor=white)" alt="VS Code"/>
+&#x20; \<img src="[https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white](https://img.shields.io/badge/Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)" alt="Git"/>
+&#x20; \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub"/>
+\</p>
 
 | Technology             | Purpose                               |
 | ---------------------- | ------------------------------------- |
@@ -100,7 +139,7 @@ The application provides the following menu sections:
 | Git                    | Version control                       |
 | GitHub                 | Source code hosting and collaboration |
 
-## C Programming Concepts
+## 💻 C Programming Concepts
 
 The project demonstrates the practical implementation of:
 
@@ -113,8 +152,11 @@ The project demonstrates the practical implementation of:
 - File Handling
 - Data Validation
 - Modular Programming
+- Header Files
 
 ---
+
+## 📁 Project Structure
 
 ```text
 clinic-Appointment-Scheduling-System/
@@ -126,8 +168,6 @@ clinic-Appointment-Scheduling-System/
 │   ├── doctor_schedule.h
 │   └── README.md
 │
-├── Patient_Registration_Module/
-│
 ├── patients.csv
 ├── doctors.csv
 ├── appointments.csv
@@ -137,7 +177,7 @@ clinic-Appointment-Scheduling-System/
 └── LICENSE
 ```
 
-## Data Storage
+## 💾 Data Storage
 
 The application uses CSV (Comma-Separated Values) files to store and retrieve information.
 
@@ -148,22 +188,13 @@ The application uses CSV (Comma-Separated Values) files to store and retrieve in
 | `appointments.csv`     | Stores appointment records         |
 | `doctor_schedules.csv` | Stores doctor schedule information |
 
-CSV file handling helps preserve records between program executions.
-
-## Installation and Execution
-
-| File                   | Description                 |
-| ---------------------- | --------------------------- |
-| `patients.csv`         | Patient records             |
-| `doctors.csv`          | Doctor information          |
-| `appointments.csv`     | Appointment records         |
-| `doctor_schedules.csv` | Doctor schedule information |
-
 CSV file handling allows the application to preserve records between program executions.
 
 ---
 
-## Installation & Execution
+## 🚀 Installation & Execution
+
+### Prerequisites
 
 Make sure the following tools are installed:
 
@@ -192,25 +223,60 @@ gcc -std=c99 -Wall -Wextra main.c Member2_DoctorSchedule/doctor_schedule.c -o cl
 
 ### Step 4: Run the Application
 
-For Windows:
+For Windows PowerShell:
 
 ```powershell
 .\clinic.exe
 ```
 
-## Team Information
+---
 
-**Team NOVA CORE**
+## 👥 Meet Our Team
 
-The project was collaboratively developed by five team members as part of the Software Engineering Capstone Project at Daffodil International University.
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/TEAM-NOVA_CORE-2563EB?style=for-the-badge](https://img.shields.io/badge/TEAM-NOVA_CORE-2563EB?style=for-the-badge)" alt="Team NOVA CORE"/>
+&#x20; \<br/>
+&#x20; \<strong>Software Engineering Capstone Project\</strong>\<br/>
+&#x20; Daffodil International University
+\</p>
 
-\<table>   \<tr>     \<td align="center">       \<a href="[https://github.com/nusifora-exe](https://github.com/nusifora-exe)">         \<img src="[https://github.com/nusifora-exe.png](https://github.com/nusifora-exe.png)" width="120" height="120" alt="Nusrat Shifa"/>         \<br/>         \<strong>Nusrat Shifa\</strong>       \</a>       \<br/>       \<sub>GitHub Profile\</sub>     \</td>     \<td align="center">       \<a href="[https://github.com/ZMIramoni](https://github.com/ZMIramoni)">         \<img src="[https://github.com/ZMIramoni.png](https://github.com/ZMIramoni.png)" width="120" height="120" alt="Zamnatul Mowya Iramoni"/>         \<br/>         \<strong>Zamnatul Mowya Iramoni\</strong>       \</a>       \<br/>       \<sub>GitHub Profile\</sub>     \</td>     \<td align="center">       \<a href="[https://github.com/shahabid75](https://github.com/shahabid75)">         \<img src="[https://github.com/shahabid75.png](https://github.com/shahabid75.png)" width="120" height="120" alt="Shah Tasnim Abid"/>         \<br/>         \<strong>Shah Tasnim Abid\</strong>       \</a>       \<br/>       \<sub>GitHub Profile\</sub>     \</td>   \</tr>   \<tr>     \<td align="center">       \<a href="[https://github.com/sornabyte](https://github.com/sornabyte)">         \<img src="[https://github.com/sornabyte.png](https://github.com/sornabyte.png)" width="120" height="120" alt="Sorna Islam"/>         \<br/>         \<strong>Sorna Islam\</strong>       \</a>       \<br/>       \<sub>GitHub Profile\</sub>     \</td>     \<td align="center">       \<a href="[https://github.com/Rakibul78600](https://github.com/Rakibul78600)">         \<img src="[https://github.com/Rakibul78600.png](https://github.com/Rakibul78600.png)" width="120" height="120" alt="Rakibul Islam"/>         \<br/>         \<strong>Rakibul Islam\</strong>       \</a>       \<br/>       \<sub>GitHub Profile\</sub>     \</td>   \</tr> \</table>
+\<p align="center">
+&#x20; \<img src="[https://github.com/nusifora-exe.png](https://github.com/nusifora-exe.png)" width="130" height="130" alt="Nusrat Shifa"/>
+&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;
+&#x20; \<img src="[https://github.com/ZMIramoni.png](https://github.com/ZMIramoni.png)" width="130" height="130" alt="Zamnatul Mowya Iramoni"/>
+&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;
+&#x20; \<img src="[https://github.com/shahabid75.png](https://github.com/shahabid75.png)" width="130" height="130" alt="Shah Tasnim Abid"/>
+\</p>
 
-## Project Supervisor
+\<p align="center">
+&#x20; \<strong>Nusrat Shifa\</strong>
+&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;
+&#x20; \<strong>Zamnatul Mowya Iramoni\</strong>
+&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;
+&#x20; \<strong>Shah Tasnim Abid\</strong>
+\</p>
 
-\<table>   \<tr>     \<td align="center">       \<a href="[https://github.com/MehediHFaysal/MahdiBuilds](https://github.com/MehediHFaysal/MahdiBuilds)">         \<img src="[https://github.com/MehediHFaysal.png](https://github.com/MehediHFaysal.png)" width="130" height="130" alt="Project Supervisor"/>         \<br/>         \<strong>Project Supervisor\</strong>       \</a>       \<br/>       \<sub>\<a href="[https://github.com/MehediHFaysal/MahdiBuilds](https://github.com/MehediHFaysal/MahdiBuilds)">GitHub Repository: MahdiBuilds\</a>\</sub>     \</td>   \</tr> \</table>
+\<p align="center">
+&#x20; \<img src="[https://github.com/sornabyte.png](https://github.com/sornabyte.png)" width="130" height="130" alt="Sorna Islam"/>
+&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;
+&#x20; \<img src="[https://github.com/Rakibul78600.png](https://github.com/Rakibul78600.png)" width="130" height="130" alt="Rakibul Islam"/>
+\</p>
 
-## Academic Information
+\<p align="center">
+&#x20; \<strong>Sorna Islam\</strong>
+&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;\&nbsp;\&nbsp;
+&#x20; \<strong>Rakibul Islam\</strong>
+\</p>
+
+---
+
+## 🎓 Project Supervisor
+
+\<p align="center">   \<img src="[https://github.com/MehediHFaysal.png](https://github.com/MehediHFaysal.png)" width="150" height="150" alt="Project Supervisor"/>   \<br/>   \<strong>Project Supervisor\</strong>\<br/>   Daffodil International University \</p>
+
+---
+
+## 📚 Academic Information
 
 | Category             | Information                           |
 | -------------------- | ------------------------------------- |
@@ -222,7 +288,9 @@ The project was collaboratively developed by five team members as part of the So
 | Team Name            | NOVA CORE                             |
 | Supervisor           | Project Supervisor                    |
 
-## Conclusion
+---
+
+## 🏁 Conclusion
 
 The Clinic Appointment Scheduling System demonstrates how fundamental C programming concepts can be applied to develop a practical clinic management application.
 
@@ -232,5 +300,9 @@ This project also provides practical experience in teamwork, modular programming
 
 ---
 
-**Developed by Team NOVA CORE**
-**Daffodil International University**
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/DEVELOPED_BY-NOVA_CORE-2563EB?style=for-the-badge](https://img.shields.io/badge/DEVELOPED_BY-NOVA_CORE-2563EB?style=for-the-badge)" alt="Developed by NOVA CORE"/>
+&#x20; \<br/>\<br/>
+&#x20; \<strong>Daffodil International University\</strong>\<br/>
+&#x20; Software Engineering Capstone Project
+\</p>
