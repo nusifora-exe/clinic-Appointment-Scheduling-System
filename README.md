@@ -1,16 +1,31 @@
-#  CLINIC APPOINTMENT SCHEDULING SYSTEM
+# CLINIC APPOINTMENT SCHEDULING SYSTEM
 
-\<p align="center">   \<img src="[https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=25&duration=3000&pause=1000&color=2563EB&center=true&vCenter=true&width=850&lines=Clinic+Appointment+Scheduling+System;A+C-Based+Clinic+Management+Application;Software+Engineering+Capstone+Project](https://readme-typing-svg.demolab.com?font=JetBrains+Mono\&weight=700\&size=25\&duration=3000\&pause=1000\&color=2563EB\&center=true\&vCenter=true\&width=850\&lines=Clinic+Appointment+Scheduling+System;A+C-Based+Clinic+Management+Application;Software+Engineering+Capstone+Project)" alt="Typing SVG"/> \</p>
+\<p align="center">
+&#x20; \<img src="[https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=25&duration=3000&pause=1000&color=2563EB&center=true&vCenter=true&width=850&lines=Clinic+Appointment+Scheduling+System;A+C-Based+Clinic+Management+Application;Software+Engineering+Capstone+Project](https://readme-typing-svg.demolab.com?font=JetBrains+Mono\&weight=700\&size=25\&duration=3000\&pause=1000\&color=2563EB\&center=true\&vCenter=true\&width=850\&lines=Clinic+Appointment+Scheduling+System;A+C-Based+Clinic+Management+Application;Software+Engineering+Capstone+Project)" alt="Typing SVG"/>
+\</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge\&logo=c\&logoColor=white)" alt="C"/>   \<img src="[https://img.shields.io/badge/Standard-C99-blue?style=for-the-badge](https://img.shields.io/badge/Standard-C99-blue?style=for-the-badge)" alt="C99"/>   \<img src="[https://img.shields.io/badge/Compiler-GCC-red?style=for-the-badge&logo=gnu](https://img.shields.io/badge/Compiler-GCC-red?style=for-the-badge\&logo=gnu)" alt="GCC"/>   \<img src="[https://img.shields.io/badge/IDE-VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/IDE-VS_Code-007ACC?style=for-the-badge\&logo=visualstudiocode\&logoColor=white)" alt="VS Code"/>   \<img src="[https://img.shields.io/badge/Version_Control-Git-F05032?style=for-the-badge&logo=git&logoColor=white](https://img.shields.io/badge/Version_Control-Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)" alt="Git"/> \</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge\&logo=c\&logoColor=white)" alt="C"/>
+&#x20; \<img src="[https://img.shields.io/badge/Standard-C99-blue?style=for-the-badge](https://img.shields.io/badge/Standard-C99-blue?style=for-the-badge)" alt="C99"/>
+&#x20; \<img src="[https://img.shields.io/badge/Compiler-GCC-red?style=for-the-badge&logo=gnu](https://img.shields.io/badge/Compiler-GCC-red?style=for-the-badge\&logo=gnu)" alt="GCC"/>
+&#x20; \<img src="[https://img.shields.io/badge/IDE-VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/IDE-VS_Code-007ACC?style=for-the-badge\&logo=visualstudiocode\&logoColor=white)" alt="VS Code"/>
+&#x20; \<img src="[https://img.shields.io/badge/Version_Control-Git-F05032?style=for-the-badge&logo=git&logoColor=white](https://img.shields.io/badge/Version_Control-Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)" alt="Git"/>
+\</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Project-Software_Engineering_Capstone-8A2BE2?style=flat-square](https://img.shields.io/badge/Project-Software_Engineering_Capstone-8A2BE2?style=flat-square)" alt="Capstone"/>   \<img src="[https://img.shields.io/badge/Storage-CSV_Files-2EA44F?style=flat-square](https://img.shields.io/badge/Storage-CSV_Files-2EA44F?style=flat-square)" alt="CSV Storage"/>   \<img src="[https://img.shields.io/badge/Application-Console_Based-orange?style=flat-square](https://img.shields.io/badge/Application-Console_Based-orange?style=flat-square)" alt="Console Based"/> \</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Project-Software_Engineering_Capstone-8A2BE2?style=flat-square](https://img.shields.io/badge/Project-Software_Engineering_Capstone-8A2BE2?style=flat-square)" alt="Capstone"/>
+&#x20; \<img src="[https://img.shields.io/badge/Storage-CSV_Files-2EA44F?style=flat-square](https://img.shields.io/badge/Storage-CSV_Files-2EA44F?style=flat-square)" alt="CSV Storage"/>
+&#x20; \<img src="[https://img.shields.io/badge/Application-Console_Based-orange?style=flat-square](https://img.shields.io/badge/Application-Console_Based-orange?style=flat-square)" alt="Console Based"/>
+\</p>
 
-\<p align="center">   \<strong>TEAM NOVA CORE\</strong>\<br/>   Daffodil International University \</p>
+\<p align="center">
+&#x20; \<strong>TEAM NOVA CORE\</strong>\<br/>
+&#x20; Daffodil International University
+\</p>
 
-The **Clinic Appointment Scheduling System** is a console-based application developed using the C programming language as part of a Software Engineering Capstone Project.
+---
 
-##  Project Overview
+## PROJECT OVERVIEW
 
 The **Clinic Appointment Scheduling System** is a console-based application developed using the C programming language as part of a Software Engineering Capstone Project.
 
@@ -18,7 +33,7 @@ The system is designed to simplify clinic operations by managing patient registr
 
 It provides separate portals for administrators and patients. The application uses CSV files for data storage and demonstrates fundamental C programming concepts, including structures, functions, arrays, strings, conditional statements, loops, and file handling.
 
-##  Project Objectives
+## PROJECT OBJECTIVES
 
 - Develop an organized clinic management application.
 - Implement patient registration with input validation.
@@ -29,7 +44,7 @@ It provides separate portals for administrators and patients. The application us
 - Store and retrieve records using CSV file handling.
 - Apply fundamental C programming concepts in a practical project.
 
-##  Key Features
+## KEY FEATURES
 
 ### 1. Patient Management
 
@@ -85,7 +100,7 @@ It provides separate portals for administrators and patients. The application us
 
 ---
 
-##  Application Modules
+## APPLICATION MODULES
 
 | Module                     | Description                                                           |
 | -------------------------- | --------------------------------------------------------------------- |
@@ -95,18 +110,22 @@ It provides separate portals for administrators and patients. The application us
 | Appointment Management     | Appointment booking, searching, cancellation, and conflict prevention |
 | Administrator Management   | Administrative operations and record management                       |
 
-##  Application Menus
-
-The application provides the following menu sections:
+## APPLICATION MENUS
 
 - Main Menu
 - Administrator Portal
 - Patient Portal
 - Doctor Schedule Management
 
-## 🛠️ Technologies & Tools
+## TECHNOLOGIES AND TOOLS
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white](https://img.shields.io/badge/C-00599C?style=for-the-badge\&logo=c\&logoColor=white)" alt="C"/>   \<img src="[https://img.shields.io/badge/GCC-Compiler-red?style=for-the-badge&logo=gnu](https://img.shields.io/badge/GCC-Compiler-red?style=for-the-badge\&logo=gnu)" alt="GCC"/>   \<img src="[https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge\&logo=visualstudiocode\&logoColor=white)" alt="VS Code"/>   \<img src="[https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white](https://img.shields.io/badge/Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)" alt="Git"/>   \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub"/> \</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white](https://img.shields.io/badge/C-00599C?style=for-the-badge\&logo=c\&logoColor=white)" alt="C"/>
+&#x20; \<img src="[https://img.shields.io/badge/GCC-Compiler-red?style=for-the-badge&logo=gnu](https://img.shields.io/badge/GCC-Compiler-red?style=for-the-badge\&logo=gnu)" alt="GCC"/>
+&#x20; \<img src="[https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge\&logo=visualstudiocode\&logoColor=white)" alt="VS Code"/>
+&#x20; \<img src="[https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white](https://img.shields.io/badge/Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)" alt="Git"/>
+&#x20; \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub"/>
+\</p>
 
 | Technology             | Purpose                               |
 | ---------------------- | ------------------------------------- |
@@ -118,9 +137,7 @@ The application provides the following menu sections:
 | Git                    | Version control                       |
 | GitHub                 | Source code hosting and collaboration |
 
-##  C Programming Concepts
-
-The project demonstrates the practical implementation of:
+## C PROGRAMMING CONCEPTS
 
 - Structures (`struct`)
 - Functions
@@ -135,7 +152,7 @@ The project demonstrates the practical implementation of:
 
 ---
 
-##  Project Structure
+## PROJECT STRUCTURE
 
 ```text
 clinic-Appointment-Scheduling-System/
@@ -156,7 +173,7 @@ clinic-Appointment-Scheduling-System/
 └── LICENSE
 ```
 
-##  Data Storage
+## DATA STORAGE
 
 The application uses CSV (Comma-Separated Values) files to store and retrieve information.
 
@@ -171,7 +188,7 @@ CSV file handling allows the application to preserve records between program exe
 
 ---
 
-##  Installation & Execution
+## INSTALLATION AND EXECUTION
 
 ### Prerequisites
 
@@ -210,7 +227,7 @@ For Windows PowerShell:
 
 ---
 
-##  Meet Our Team
+## MEET OUR TEAM
 
 \<p align="center">
 &#x20; \<img src="[https://img.shields.io/badge/TEAM-NOVA_CORE-2563EB?style=for-the-badge](https://img.shields.io/badge/TEAM-NOVA_CORE-2563EB?style=for-the-badge)" alt="Team NOVA CORE"/>
@@ -227,35 +244,21 @@ For Windows PowerShell:
 &#x20; \<img src="[https://github.com/shahabid75.png](https://github.com/shahabid75.png)" width="130" height="130" alt="Shah Tasnim Abid"/>
 \</p>
 
-\<p align="center">
-&#x20; \<strong>Nusrat Shifa\</strong>
-&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;
-&#x20; \<strong>Zamnatul Mowya Iramoni\</strong>
-&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;
-&#x20; \<strong>Shah Tasnim Abid\</strong>
-\</p>
+\<p align="center">   \<strong>Nusrat Shifa\</strong>   \&nbsp;\&nbsp;\&nbsp;\&nbsp;   \<strong>Zamnatul Mowya Iramoni\</strong>   \&nbsp;\&nbsp;\&nbsp;\&nbsp;   \<strong>Shah Tasnim Abid\</strong> \</p>
 
-\<p align="center">
-&#x20; \<img src="[https://github.com/sornabyte.png](https://github.com/sornabyte.png)" width="130" height="130" alt="Sorna Islam"/>
-&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;
-&#x20; \<img src="[https://github.com/Rakibul78600.png](https://github.com/Rakibul78600.png)" width="130" height="130" alt="Rakibul Islam"/>
-\</p>
+\<p align="center">   \<img src="[https://github.com/sornabyte.png](https://github.com/sornabyte.png)" width="130" height="130" alt="Sorna Islam"/>   \&nbsp;\&nbsp;\&nbsp;\&nbsp;   \<img src="[https://github.com/Rakibul78600.png](https://github.com/Rakibul78600.png)" width="130" height="130" alt="Rakibul Islam"/> \</p>
 
-\<p align="center">
-&#x20; \<strong>Sorna Islam\</strong>
-&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;\&nbsp;\&nbsp;
-&#x20; \<strong>Rakibul Islam\</strong>
-\</p>
+\<p align="center">   \<strong>Sorna Islam\</strong>   \&nbsp;\&nbsp;\&nbsp;\&nbsp;\&nbsp;\&nbsp;   \<strong>Rakibul Islam\</strong> \</p>
 
 ---
 
-## 🎓 Project Supervisor
+## PROJECT SUPERVISOR
 
 \<p align="center">   \<img src="[https://github.com/MehediHFaysal.png](https://github.com/MehediHFaysal.png)" width="150" height="150" alt="Project Supervisor"/>   \<br/>   \<strong>Project Supervisor\</strong>\<br/>   Daffodil International University \</p>
 
 ---
 
-## 📚 Academic Information
+## ACADEMIC INFORMATION
 
 | Category             | Information                           |
 | -------------------- | ------------------------------------- |
@@ -269,7 +272,7 @@ For Windows PowerShell:
 
 ---
 
-## 🏁 Conclusion
+## CONCLUSION
 
 The Clinic Appointment Scheduling System demonstrates how fundamental C programming concepts can be applied to develop a practical clinic management application.
 
