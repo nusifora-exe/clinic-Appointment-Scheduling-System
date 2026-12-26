@@ -114,7 +114,7 @@ The project demonstrates the practical implementation of:
 - Data Validation
 - Modular Programming
 
-## Project Structure
+---
 
 ```text
 clinic-Appointment-Scheduling-System/
@@ -152,7 +152,18 @@ CSV file handling helps preserve records between program executions.
 
 ## Installation and Execution
 
-### Prerequisites
+| File                   | Description                 |
+| ---------------------- | --------------------------- |
+| `patients.csv`         | Patient records             |
+| `doctors.csv`          | Doctor information          |
+| `appointments.csv`     | Appointment records         |
+| `doctor_schedules.csv` | Doctor schedule information |
+
+CSV file handling allows the application to preserve records between program executions.
+
+---
+
+## Installation & Execution
 
 Make sure the following tools are installed:
 
