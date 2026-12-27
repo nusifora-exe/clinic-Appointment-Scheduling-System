@@ -1,21 +1,17 @@
-&#x20;\<div align="center">
-
 # CLINIC APPOINTMENT SCHEDULING SYSTEM
 
 ### A C-Based Clinic Management Application
 
-
-
-
-
-\
-
+![Project](https://img.shields.io/badge/PROJECT-ACADEMIC%20CAPSTONE-6C63FF?style=for-the-badge)
+![Language](https://img.shields.io/badge/LANGUAGE-C-00599C?style=for-the-badge&logo=c)
+![Standard](https://img.shields.io/badge/STANDARD-C99-orange?style=for-the-badge)
+![Platform](https://img.shields.io/badge/PLATFORM-CONSOLE-16A085?style=for-the-badge)
+![Storage](https://img.shields.io/badge/STORAGE-FILE%20HANDLING-E67E22?style=for-the-badge)
+![Status](https://img.shields.io/badge/STATUS-COMPLETED-27AE60?style=for-the-badge)
 
 **TEAM NOVA CORE**
 
 ---
-
-\</div>
 
 ## About the Project
 
@@ -27,57 +23,52 @@ The application uses structured programming, modular functions, structures, and 
 
 ## Key Features
 
-- **Administrator Management** – Manage clinic information and system operations.
-- **Patient Management** – Register and maintain patient records.
-- **Doctor Management** – Add and view doctor information.
-- **Appointment Management** – Manage, search, and cancel appointments.
-- **Doctor Schedule Management** – Create and manage doctor schedules.
-- **Time Slot Management** – Maintain available and unavailable time slots.
-- **Schedule Conflict Detection** – Prevent overlapping doctor schedules.
-- **File-Based Data Storage** – Preserve information using C file handling.
+- Administrator Management
+- Patient Registration and Management
+- Doctor Information Management
+- Appointment Booking and Cancellation
+- Appointment Searching
+- Doctor Schedule Management
+- Available Time Slot Management
+- Schedule Conflict Detection
+- File-Based Data Storage
 
 ## Technologies Used
 
-\<div align="center">
+![C](https://img.shields.io/badge/C-Programming-00599C?style=flat-square&logo=c)
+![GCC](https://img.shields.io/badge/GCC-Compiler-A8B9CC?style=flat-square)
+![VS Code](https://img.shields.io/badge/VS%20Code-Editor-007ACC?style=flat-square&logo=visualstudiocode)
+![GitHub](https://img.shields.io/badge/GitHub-Version%20Control-181717?style=flat-square&logo=github)
 
-
-
-\
-
-
-\</div>
-
-| Technology    | Purpose                           |
-| ------------- | --------------------------------- |
-| C Programming | Application development           |
-| C99           | Programming standard              |
-| Structures    | Organizing records                |
-| Functions     | Modular programming               |
-| File Handling | Data storage and retrieval        |
-| GCC           | Compilation                       |
-| VS Code       | Development environment           |
-| GitHub        | Version control and collaboration |
+| Technology | Purpose |
+|---|---|
+| C Programming | Application Development |
+| C99 | Programming Standard |
+| Structures | Organizing Records |
+| Functions | Modular Programming |
+| File Handling | Data Storage and Retrieval |
+| GCC | Compilation |
+| VS Code | Development Environment |
+| GitHub | Version Control |
 
 ## Data Storage
 
 The application uses binary data files (`.dat`) to store information through C file handling operations.
 
-| File Name          | Description                             |
-| ------------------ | --------------------------------------- |
-| `patients.dat`     | Patient records                         |
-| `doctors.dat`      | Doctor information and schedule records |
-| `appointments.dat` | Appointment records                     |
+| File Name | Description |
+|---|---|
+| `patients.dat` | Patient Records |
+| `doctors.dat` | Doctor Information and Schedule Records |
+| `appointments.dat` | Appointment Records |
 
-The system uses file operations such as `fread()` and `fwrite()` to read and write stored records.
+The system uses `fread()` and `fwrite()` to read and write stored records.
 
 ## Project Structure
 
-The project is organized into separate modules to maintain a structured and manageable codebase.
-
-- `main.c` – Main application and menu management.
-- `Member2_DoctorSchedule/` – Doctor Schedule Management module.
-- `doctor_schedule.h` – Structure definitions and function declarations.
-- `doctor_schedule.c` – Doctor schedule management functions.
+- `main.c` – Main Application and Menu Management
+- `Member2_DoctorSchedule/` – Doctor Schedule Management Module
+- `doctor_schedule.h` – Structure Definitions and Function Declarations
+- `doctor_schedule.c` – Doctor Schedule Management Functions
 
 ## How to Compile and Run
 
@@ -93,25 +84,26 @@ The project is organized into separate modules to maintain a structured and mana
 
 ## Team NOVA CORE
 
-\<div align="center">
-
 ### Meet Our Team
 
-\<table> \<tr> \<td align="center"> \<img src="[https://github.com/nusifora-exe.png](https://github.com/nusifora-exe.png)" width="105" height="105" style="border-radius:50%;">\<br> \<strong>Nusrat Shifa\</strong>\<br> \<sub>Team Leader\</sub> \</td> \<td align="center"> \<img src="[https://github.com/zmiramoni.png](https://github.com/zmiramoni.png)" width="105" height="105" style="border-radius:50%;">\<br> \<strong>Zannatul Mowya Iramoni\</strong>\<br> \<sub>Team Member\</sub> \</td> \<td align="center"> \<img src="[https://github.com/shahabid75.png](https://github.com/shahabid75.png)" width="105" height="105" style="border-radius:50%;">\<br> \<strong>Shah Tasnim Abid\</strong>\<br> \<sub>Team Member\</sub> \</td> \<td align="center"> \<img src="[https://github.com/Rakibul78600.png](https://github.com/Rakibul78600.png)" width="105" height="105" style="border-radius:50%;">\<br> \<strong>Md. Rakibul Islam\</strong>\<br> \<sub>Team Member\</sub> \</td> \<td align="center"> \<img src="[https://github.com/sornabyte.png](https://github.com/sornabyte.png)" width="105" height="105" style="border-radius:50%;">\<br> \<strong>Shorna Islam\</strong>\<br> \<sub>Team Member\</sub> \</td> \</tr> \</table>
+| Team Leader | Team Member | Team Member | Team Member | Team Member |
+|---|---|---|---|---|
+| ![Nusrat](https://github.com/nusifora-exe.png) | ![Iramoni](https://github.com/zmiramoni.png) | ![Abid](https://github.com/shahabid75.png) | ![Rakibul](https://github.com/Rakibul78600.png) | ![Shorna](https://github.com/sornabyte.png) |
+| **Nusrat Shifa** | **Zannatul Mowya Iramoni** | **Shah Tasnim Abid** | **Md. Rakibul Islam** | **Shorna Islam** |
 
 ### Project Supervisor
 
-\<img src="[https://github.com/MehediHFaysal.png](https://github.com/MehediHFaysal.png)" width="110" height="110" style="border-radius:50%;">
+![Supervisor](https://github.com/MehediHFaysal.png)
 
 **Mehedi Hasan Faysal**
 
 *Project Supervisor*
 
-\</div>
+---
 
 ## Project Objectives
 
-- Develop a simple and organized clinic management application.
+- Develop an organized clinic management application.
 - Improve appointment scheduling efficiency.
 - Maintain accurate doctor and patient records.
 - Reduce scheduling conflicts.
@@ -120,14 +112,8 @@ The project is organized into separate modules to maintain a structured and mana
 
 ---
 
-\<div align="center">
+**TEAM NOVA CORE**
 
-### TEAM NOVA CORE
-
-**Designed and Developed with C Programming**
-
-
+*Designed and Developed with C Programming*
 
 *Clinic Appointment Scheduling System*
-
-\</div>
