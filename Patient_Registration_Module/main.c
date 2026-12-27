@@ -6,9 +6,9 @@
 #define MAX_DOCTORS 100
 #define MAX_APPOINTMENTS 1000
 
-#define PATIENT_FILE "patients.dat"
-#define DOCTOR_FILE "doctors.dat"
-#define APPOINTMENT_FILE "appointments.dat"
+#define PATIENT_FILE "patients.csv"
+#define DOCTOR_FILE "doctors.csv"
+#define APPOINTMENT_FILE "appointments.csv"
 
 typedef struct {
     int id;
@@ -58,54 +58,97 @@ void patient_menu(void);
 void load_data(void) {
     FILE *fp;
 
-    fp = fopen(PATIENT_FILE, "rb");
+    /* Load patient records from CSV */
+    fp = fopen(PATIENT_FILE, "r");
     if (fp != NULL) {
-        patient_count = (int)fread(patients, sizeof(Patient), MAX_PATIENTS, fp);
+        while (patient_count < MAX_PATIENTS &&
+               fscanf(fp, "%d,%49[^,],%d,%14[^,],%19[^,],%99[^\n]\n",
+                      &patients[patient_count].id,
+                      patients[patient_count].name,
+                      &patients[patient_count].age,
+                      patients[patient_count].gender,
+                      patients[patient_count].phone,
+                      patients[patient_count].address) == 6) {
+            patient_count++;
+        }
         fclose(fp);
     }
 
-    fp = fopen(DOCTOR_FILE, "rb");
+    /* Load doctor records from CSV */
+    fp = fopen(DOCTOR_FILE, "r");
     if (fp != NULL) {
-        doctor_count = (int)fread(doctors, sizeof(Doctor), MAX_DOCTORS, fp);
+        while (doctor_count < MAX_DOCTORS &&
+               fscanf(fp, "%d,%49[^,],%49[^,],%29[^\n]\n",
+                      &doctors[doctor_count].id,
+                      doctors[doctor_count].name,
+                      doctors[doctor_count].specialization,
+                      doctors[doctor_count].available_time) == 4) {
+            doctor_count++;
+        }
         fclose(fp);
     }
 
-    fp = fopen(APPOINTMENT_FILE, "rb");
+    /* Load appointment records from CSV */
+    fp = fopen(APPOINTMENT_FILE, "r");
     if (fp != NULL) {
-        appointment_count = (int)fread(appointments, sizeof(Appointment),
-                                       MAX_APPOINTMENTS, fp);
+        while (appointment_count < MAX_APPOINTMENTS &&
+               fscanf(fp, "%d,%d,%d,%19[^,],%19[^,],%d\n",
+                      &appointments[appointment_count].id,
+                      &appointments[appointment_count].patient_id,
+                      &appointments[appointment_count].doctor_id,
+                      appointments[appointment_count].date,
+                      appointments[appointment_count].time,
+                      &appointments[appointment_count].status) == 6) {
+            appointment_count++;
+        }
         fclose(fp);
     }
 }
 
 void save_data(void) {
     FILE *fp;
+    int i;
 
-    fp = fopen(PATIENT_FILE, "wb");
+    /* Save patient records as CSV */
+    fp = fopen(PATIENT_FILE, "w");
     if (fp != NULL) {
-        fwrite(patients, sizeof(Patient), (size_t)patient_count, fp);
+        for (i = 0; i < patient_count; i++) {
+            fprintf(fp, "%d,%s,%d,%s,%s,%s\n",
+                    patients[i].id, patients[i].name, patients[i].age,
+                    patients[i].gender, patients[i].phone, patients[i].address);
+        }
         fclose(fp);
     } else {
         printf("Could not save patient data.\n");
     }
 
-    fp = fopen(DOCTOR_FILE, "wb");
+    /* Save doctor records as CSV */
+    fp = fopen(DOCTOR_FILE, "w");
     if (fp != NULL) {
-        fwrite(doctors, sizeof(Doctor), (size_t)doctor_count, fp);
+        for (i = 0; i < doctor_count; i++) {
+            fprintf(fp, "%d,%s,%s,%s\n",
+                    doctors[i].id, doctors[i].name,
+                    doctors[i].specialization, doctors[i].available_time);
+        }
         fclose(fp);
     } else {
         printf("Could not save doctor data.\n");
     }
 
-    fp = fopen(APPOINTMENT_FILE, "wb");
+    /* Save appointment records as CSV */
+    fp = fopen(APPOINTMENT_FILE, "w");
     if (fp != NULL) {
-        fwrite(appointments, sizeof(Appointment), (size_t)appointment_count, fp);
+        for (i = 0; i < appointment_count; i++) {
+            fprintf(fp, "%d,%d,%d,%s,%s,%d\n",
+                    appointments[i].id, appointments[i].patient_id,
+                    appointments[i].doctor_id, appointments[i].date,
+                    appointments[i].time, appointments[i].status);
+        }
         fclose(fp);
     } else {
         printf("Could not save appointment data.\n");
     }
 }
-
 
 void patient_registration(void) {
     Patient p;
