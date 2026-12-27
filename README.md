@@ -160,9 +160,16 @@ We are a team of five Software Engineering students working collaboratively to d
 
 ### Project Supervisor
 
+<div align="center">
+
+<img src="https://github.com/MehediHFaysal.png" width="120" alt="Project Supervisor">
+
 **Mehedi Hasan Faysal**
 
 *Project Supervisor*
+
+</div>
+
 
 ## Learning Outcomes
 
