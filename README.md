@@ -6,7 +6,7 @@
 ![Language](https://img.shields.io/badge/LANGUAGE-C-00599C?style=for-the-badge&logo=c)
 ![Standard](https://img.shields.io/badge/STANDARD-C99-orange?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/PLATFORM-CONSOLE-16A085?style=for-the-badge)
-![Storage](https://img.shields.io/badge/STORAGE-FILE%20HANDLING-E67E22?style=for-the-badge)
+![Storage](https://img.shields.io/badge/STORAGE-CSV-F39C12?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-COMPLETED-27AE60?style=for-the-badge)
 
 **TEAM NOVA CORE**
@@ -15,23 +15,52 @@
 
 ## About the Project
 
-The **Clinic Appointment Scheduling System** is a console-based application developed using the C programming language.
+The **Clinic Appointment Scheduling System** is a console-based clinic management application developed using the C programming language.
 
-The main objective of this project is to simplify clinic management by providing an organized system for managing doctors, patients, appointments, and doctor schedules.
+The system is designed to simplify and organize essential clinic operations, including patient registration, doctor management, appointment scheduling, and doctor schedule management.
 
-The application uses structured programming, modular functions, structures, and file handling to manage and store information.
+It provides separate administrator and patient interfaces to manage different operations efficiently.
+
+The application follows modular programming principles and uses CSV-based file handling to store and maintain records.
+
+## Project Objectives
+
+The main objectives of this project are:
+
+- To develop an organized clinic management application using C.
+- To simplify patient registration and doctor information management.
+- To make appointment booking, searching, and cancellation easier.
+- To organize doctor schedules and available time slots.
+- To prevent overlapping schedules through conflict detection.
+- To maintain application records using CSV file handling.
+- To apply practical knowledge of structures, functions, and file operations.
+- To develop teamwork and collaborative software development skills.
 
 ## Key Features
 
-- Administrator Management
-- Patient Registration and Management
-- Doctor Information Management
-- Appointment Booking and Cancellation
-- Appointment Searching
-- Doctor Schedule Management
-- Available Time Slot Management
-- Schedule Conflict Detection
-- File-Based Data Storage
+### Administrator Management
+- Add and view doctor information.
+- View registered patients.
+- View all appointments.
+- Search appointments.
+- Cancel appointments.
+- Access doctor schedule management.
+
+### Patient Management
+- Patient registration.
+- Patient record management.
+- Appointment-related operations.
+
+### Doctor Schedule Management
+- View doctor information.
+- Search doctors.
+- Update doctor information.
+- Add doctor schedules.
+- View doctor schedules.
+- Manage time slot availability.
+- Delete doctor schedules.
+- Detect overlapping schedules.
+- Validate schedule time slots.
 
 ## Technologies Used
 
@@ -42,43 +71,78 @@ The application uses structured programming, modular functions, structures, and 
 
 | Technology | Purpose |
 |---|---|
-| C Programming | Application Development |
-| C99 | Programming Standard |
-| Structures | Organizing Records |
-| Functions | Modular Programming |
-| File Handling | Data Storage and Retrieval |
+| C Programming | Application development |
+| C99 | Programming standard |
+| Structures | Organizing data records |
+| Functions | Modular programming |
+| File Handling | Reading and writing records |
+| CSV Files | Data storage |
 | GCC | Compilation |
-| VS Code | Development Environment |
-| GitHub | Version Control |
-
-## Data Storage
-
-The application uses binary data files (`.dat`) to store information through C file handling operations.
-
-| File Name | Description |
-|---|---|
-| `patients.dat` | Patient Records |
-| `doctors.dat` | Doctor Information and Schedule Records |
-| `appointments.dat` | Appointment Records |
-
-The system uses `fread()` and `fwrite()` to read and write stored records.
+| Visual Studio Code | Development environment |
+| GitHub | Version control and collaboration |
 
 ## Project Structure
 
-- `main.c` – Main Application and Menu Management
-- `Member2_DoctorSchedule/` – Doctor Schedule Management Module
-- `doctor_schedule.h` – Structure Definitions and Function Declarations
-- `doctor_schedule.c` – Doctor Schedule Management Functions
+The project is organized into modules and supporting data files to maintain a structured and manageable codebase.
+
+```text
+Clinic-Appointment-Scheduling-System/
+│
+├── main.c
+│
+├── Member2_DoctorSchedule/
+│   ├── doctor_schedule.c
+│   └── doctor_schedule.h
+│
+├── patients.csv
+├── doctors.csv
+├── appointments.csv
+├── doctor_schedules.csv
+│
+└── README.md
+```
+
+### Main Components
+
+| Component | Description |
+|---|---|
+| `main.c` | Main application and menu management |
+| `doctor_schedule.c` | Doctor schedule management functions |
+| `doctor_schedule.h` | Structure definitions and function declarations |
+| `patients.csv` | Patient records |
+| `doctors.csv` | Doctor information |
+| `appointments.csv` | Appointment records |
+| `doctor_schedules.csv` | Doctor schedule information |
+| `README.md` | Project documentation |
+
+## Data Storage
+
+The application uses **CSV (Comma-Separated Values)** files to store and manage information.
+
+| File Name | Description |
+|---|---|
+| `patients.csv` | Patient records |
+| `doctors.csv` | Doctor information |
+| `appointments.csv` | Appointment records |
+| `doctor_schedules.csv` | Doctor schedule information |
+
+C file handling operations are used to read, write, and maintain records in these files.
+
+This approach provides a simple and organized way to manage application data without requiring an external database.
 
 ## How to Compile and Run
 
-**Compiler:** GCC
+**Requirements:**
+- GCC Compiler
+- Visual Studio Code (Recommended)
 
-**Compile Command:**
+**Step 1: Open the project root directory in the terminal.**
+
+**Step 2: Compile the application.**
 
 `gcc -std=c99 -Wall -Wextra main.c Member2_DoctorSchedule/doctor_schedule.c -o clinic`
 
-**Run Command (Windows):**
+**Step 3: Run the application on Windows.**
 
 `.\clinic.exe`
 
@@ -86,29 +150,32 @@ The system uses `fread()` and `fwrite()` to read and write stored records.
 
 ### Meet Our Team
 
+We are a team of five Software Engineering students working collaboratively to develop this Clinic Appointment Scheduling System.
+
 | Team Leader | Team Member | Team Member | Team Member | Team Member |
 |---|---|---|---|---|
 | ![Nusrat](https://github.com/nusifora-exe.png) | ![Iramoni](https://github.com/zmiramoni.png) | ![Abid](https://github.com/shahabid75.png) | ![Rakibul](https://github.com/Rakibul78600.png) | ![Shorna](https://github.com/sornabyte.png) |
 | **Nusrat Shifa** | **Zannatul Mowya Iramoni** | **Shah Tasnim Abid** | **Md. Rakibul Islam** | **Shorna Islam** |
+| Team Leader | Team Member | Team Member | Team Member | Team Member |
 
 ### Project Supervisor
-
-![Supervisor](https://github.com/MehediHFaysal.png)
 
 **Mehedi Hasan Faysal**
 
 *Project Supervisor*
 
----
+## Learning Outcomes
 
-## Project Objectives
+Through this project, we gained practical experience in:
 
-- Develop an organized clinic management application.
-- Improve appointment scheduling efficiency.
-- Maintain accurate doctor and patient records.
-- Reduce scheduling conflicts.
-- Apply practical knowledge of C programming and file handling.
-- Gain experience in teamwork and collaborative software development.
+- C programming and problem-solving.
+- Modular programming and function implementation.
+- Structures and data organization.
+- CSV-based file handling.
+- Appointment and schedule management.
+- Schedule conflict detection.
+- Git and GitHub version control.
+- Team collaboration and project development.
 
 ---
 
